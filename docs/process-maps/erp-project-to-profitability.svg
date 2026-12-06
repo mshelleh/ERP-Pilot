@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1500" role="img" aria-labelledby="map-title map-description">
+  <title id="map-title">Services ERP project-to-profitability process map</title>
+  <desc id="map-description">A five-lane process map showing a fixed-fee project setup, staff time and expense submissions, Project Manager approval, milestone-based invoicing by Finance, vendor bill tracking, payments, and project profitability. JoFotara submission remains outside the ERP for v1.</desc>
+  <defs>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#27313b" flood-opacity=".08"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#718096" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#b98543" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; fill: #263238; }
+      .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1.8px; fill: #8a929b; }
+      .title { font-size: 34px; font-weight: 750; letter-spacing: -.8px; }
+      .subtitle { font-size: 15px; fill: #69747f; }
+      .lane-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; fill: #87919b; }
+      .lane-title { font-size: 16px; font-weight: 700; }
+      .lane-subtitle { font-size: 11px; fill: #7e8993; }
+      .step-title { font-size: 14px; font-weight: 700; }
+      .step-copy { font-size: 11px; fill: #687580; }
+      .step-number { font-size: 10px; font-weight: 750; fill: #fff; }
+      .connector { fill: none; stroke: #718096; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .connector-gold { fill: none; stroke: #b98543; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-gold); }
+      .connector-label { font-size: 10px; font-weight: 700; fill: #66717c; }
+      .note-title { font-size: 12px; font-weight: 750; fill: #76552d; }
+      .note-copy { font-size: 11px; fill: #665c50; }
+      .module { font-size: 10px; font-weight: 750; letter-spacing: .7px; fill: #866232; }
+    </style>
+  </defs>
+
+  <rect width="2200" height="1500" fill="#f5f7f9"/>
+  <rect width="2200" height="150" fill="#fff"/>
+  <rect x="62" y="34" width="6" height="72" rx="3" fill="#b98543"/>
+  <text class="eyebrow" x="86" y="47">NOOR ALA NOOR  /  SERVICES &amp; PROJECTS ERP</text>
+  <text class="title" x="86" y="82">Project to profitability</text>
+  <text class="subtitle" x="86" y="111">Fixed-fee delivery with separate approval, billing and cost-control responsibilities</text>
+  <rect x="1835" y="38" width="295" height="36" rx="18" fill="#f7f0e5"/>
+  <circle cx="1858" cy="56" r="5" fill="#b98543"/>
+  <text x="1873" y="61" font-size="10" font-weight="750" letter-spacing="1" fill="#866232">ERP V1  /  CONCEPT MAP</text>
+
+  <rect x="62" y="168" width="2076" height="76" rx="12" fill="#fff" stroke="#e4e9ee"/>
+  <text x="82" y="194" class="lane-label">BUILD ORDER</text>
+  <g>
+    <rect x="205" y="182" width="205" height="45" rx="8" fill="#f8f6f1"/>
+    <rect x="420" y="182" width="255" height="45" rx="8" fill="#f8f6f1"/>
+    <rect x="685" y="182" width="210" height="45" rx="8" fill="#f8f6f1"/>
+    <rect x="905" y="182" width="290" height="45" rx="8" fill="#f8f6f1"/>
+    <rect x="1205" y="182" width="270" height="45" rx="8" fill="#f8f6f1"/>
+    <rect x="1485" y="182" width="250" height="45" rx="8" fill="#f7f0e5"/>
+    <text class="module" x="307" y="209" text-anchor="middle">M1  USERS &amp; ACCESS</text>
+    <text class="module" x="547" y="209" text-anchor="middle">M2  CLIENTS &amp; PROJECTS</text>
+    <text class="module" x="790" y="209" text-anchor="middle">M3  EXPENSES</text>
+    <text class="module" x="1050" y="209" text-anchor="middle">M4  BILLING</text>
+    <text class="module" x="1340" y="209" text-anchor="middle">M5  PURCHASING &amp; PAYABLES</text>
+    <text class="module" x="1610" y="209" text-anchor="middle">M6  TIME  ·  BUILT LAST</text>
+    <path d="M410 204 H420 M675 204 H685 M895 204 H905 M1195 204 H1205 M1475 204 H1485" class="connector"/>
+    <text x="1780" y="199" font-size="11" font-weight="650" fill="#69747f">Time improves margin insight;</text>
+    <text x="1780" y="216" font-size="11" fill="#69747f">it never triggers an invoice.</text>
+  </g>
+
+  <rect x="62" y="264" width="2076" height="205" rx="13" fill="#fff" stroke="#e4e9ee"/>
+  <rect x="62" y="264" width="210" height="205" rx="13" fill="#f8f6f1"/>
+  <rect x="257" y="264" width="15" height="205" fill="#f8f6f1"/>
+  <rect x="62" y="469" width="2076" height="205" fill="#fbfcfd" stroke="#e4e9ee"/>
+  <rect x="62" y="469" width="210" height="205" fill="#f0f3f7"/>
+  <rect x="257" y="469" width="15" height="205" fill="#f0f3f7"/>
+  <rect x="62" y="674" width="2076" height="235" fill="#fff" stroke="#e4e9ee"/>
+  <rect x="62" y="674" width="210" height="235" fill="#f2f5f6"/>
+  <rect x="257" y="674" width="15" height="235" fill="#f2f5f6"/>
+  <rect x="62" y="909" width="2076" height="220" fill="#fbfcfd" stroke="#e4e9ee"/>
+  <rect x="62" y="909" width="210" height="220" fill="#f7f0e5"/>
+  <rect x="257" y="909" width="15" height="220" fill="#f7f0e5"/>
+  <rect x="62" y="1129" width="2076" height="218" rx="13" fill="#fff" stroke="#e4e9ee"/>
+  <rect x="62" y="1129" width="210" height="218" rx="13" fill="#f5f4f1"/>
+  <rect x="257" y="1129" width="15" height="218" fill="#f5f4f1"/>
+
+  <circle cx="92" cy="310" r="13" fill="#b98543"/>
+  <text class="step-number" x="92" y="314" text-anchor="middle">01</text>
+  <text class="lane-label" x="115" y="314">HUMAN ACTION</text>
+  <text class="lane-title" x="84" y="351">Project Manager</text>
+  <text class="lane-subtitle" x="84" y="373">Own-project scope</text>
+  <text class="lane-subtitle" x="84" y="391">Approve, don't bill</text>
+
+  <circle cx="92" cy="515" r="13" fill="#718096"/>
+  <text class="step-number" x="92" y="519" text-anchor="middle">02</text>
+  <text class="lane-label" x="115" y="519">HUMAN ACTION</text>
+  <text class="lane-title" x="84" y="556">Staff</text>
+  <text class="lane-subtitle" x="84" y="578">Assigned projects only</text>
+  <text class="lane-subtitle" x="84" y="596">Own submissions</text>
+
+  <circle cx="92" cy="720" r="13" fill="#5b7c8a"/>
+  <text class="step-number" x="92" y="724" text-anchor="middle">03</text>
+  <text class="lane-label" x="115" y="724">SYSTEM CONTROL</text>
+  <text class="lane-title" x="84" y="761">ERP workflow</text>
+  <text class="lane-subtitle" x="84" y="783">Validate, calculate,</text>
+  <text class="lane-subtitle" x="84" y="801">record and notify</text>
+
+  <circle cx="92" cy="955" r="13" fill="#b98543"/>
+  <text class="step-number" x="92" y="959" text-anchor="middle">04</text>
+  <text class="lane-label" x="115" y="959">FINANCIAL CONTROL</text>
+  <text class="lane-title" x="84" y="996">Finance</text>
+  <text class="lane-subtitle" x="84" y="1018">Issue invoices &amp;</text>
+  <text class="lane-subtitle" x="84" y="1036">record payments</text>
+
+  <circle cx="92" cy="1175" r="13" fill="#718096"/>
+  <text class="step-number" x="92" y="1179" text-anchor="middle">05</text>
+  <text class="lane-label" x="115" y="1179">OUTCOME</text>
+  <text class="lane-title" x="84" y="1216">Project insight</text>
+  <text class="lane-subtitle" x="84" y="1238">Fee, cost and</text>
+  <text class="lane-subtitle" x="84" y="1256">margin visibility</text>
+
+  <g filter="url(#shadow)">
+    <rect x="315" y="316" width="305" height="92" rx="10" fill="#fff" stroke="#d9e0e6"/>
+    <rect x="675" y="316" width="315" height="92" rx="10" fill="#fff" stroke="#d9e0e6"/>
+    <rect x="1045" y="316" width="325" height="92" rx="10" fill="#fff" stroke="#d9e0e6"/>
+    <rect x="1530" y="316" width="335" height="92" rx="10" fill="#fff" stroke="#d9e0e6"/>
+    <rect x="330" y="514" width="310" height="92" rx="10" fill="#fff" stroke="#d9e0e6"/>
+    <rect x="700" y="514" width="330" height="92" rx="10" fill="#fff" stroke="#d9e0e6"/>
+    <rect x="1150" y="514" width="360" height="92" rx="10" fill="#fff" stroke="#d9e0e6"/>
+    <rect x="1595" y="514" width="390" height="92" rx="10" fill="#fff" stroke="#d9e0e6"/>
+    <rect x="320" y="730" width="300" height="95" rx="10" fill="#fff" stroke="#c7d4da"/>
+    <rect x="760" y="730" width="355" height="95" rx="10" fill="#fff" stroke="#c7d4da"/>
+    <rect x="1235" y="730" width="340" height="95" rx="10" fill="#fff" stroke="#c7d4da"/>
+    <rect x="1690" y="730" width="365" height="95" rx="10" fill="#fff" stroke="#d9c49f"/>
+    <rect x="325" y="955" width="325" height="95" rx="10" fill="#fff" stroke="#d9e0e6"/>
+    <rect x="790" y="955" width="325" height="95" rx="10" fill="#fff" stroke="#d9e0e6"/>
+    <rect x="1225" y="955" width="335" height="95" rx="10" fill="#fff" stroke="#d9c49f"/>
+    <rect x="1665" y="955" width="345" height="95" rx="10" fill="#fff" stroke="#d9c49f"/>
+    <rect x="365" y="1184" width="355" height="95" rx="10" fill="#fff" stroke="#d9e0e6"/>
+    <rect x="835" y="1184" width="390" height="95" rx="10" fill="#fff" stroke="#d9e0e6"/>
+    <rect x="1350" y="1184" width="360" height="95" rx="10" fill="#fff" stroke="#d9c49f"/>
+    <rect x="1800" y="1184" width="270" height="95" rx="10" fill="#f8f0e5" stroke="#d9c49f"/>
+  </g>
+
+  <circle cx="338" cy="339" r="11" fill="#b98543"/><text class="step-number" x="338" y="343" text-anchor="middle">1</text>
+  <text class="step-title" x="357" y="344">Set up client &amp; project</text>
+  <text class="step-copy" x="337" y="371">Agree fixed fee, JOD currency, dates, status</text>
+  <text class="step-copy" x="337" y="388">and assign a Project Manager.</text>
+  <circle cx="698" cy="339" r="11" fill="#b98543"/><text class="step-number" x="698" y="343" text-anchor="middle">2</text>
+  <text class="step-title" x="717" y="344">Define milestones &amp; team</text>
+  <text class="step-copy" x="697" y="371">Set name, amount, due date and status;</text>
+  <text class="step-copy" x="697" y="388">compare milestone sum with project fee.</text>
+  <circle cx="1068" cy="339" r="11" fill="#b98543"/><text class="step-number" x="1068" y="343" text-anchor="middle">3</text>
+  <text class="step-title" x="1087" y="344">Review time &amp; expenses</text>
+  <text class="step-copy" x="1067" y="371">Approve / reject own-project submissions;</text>
+  <text class="step-copy" x="1067" y="388">rejections return with a reason.</text>
+  <circle cx="1553" cy="339" r="11" fill="#b98543"/><text class="step-number" x="1553" y="343" text-anchor="middle">4</text>
+  <text class="step-title" x="1572" y="344">Confirm milestone reached</text>
+  <text class="step-copy" x="1552" y="371">A completed milestone is invoice-eligible;</text>
+  <text class="step-copy" x="1552" y="388">time approval is a separate control.</text>
+
+  <circle cx="353" cy="537" r="11" fill="#718096"/><text class="step-number" x="353" y="541" text-anchor="middle">5</text>
+  <text class="step-title" x="372" y="542">Log assigned project time</text>
+  <text class="step-copy" x="352" y="569">Date, hours and description; max 24 hours/day.</text>
+  <text class="step-copy" x="352" y="586">Can edit until approved; approval locks entry.</text>
+  <circle cx="723" cy="537" r="11" fill="#718096"/><text class="step-number" x="723" y="541" text-anchor="middle">6</text>
+  <text class="step-title" x="742" y="542">Submit expense with receipt</text>
+  <text class="step-copy" x="722" y="569">Project, date, category, JOD amount and</text>
+  <text class="step-copy" x="722" y="586">billable / non-billable designation.</text>
+  <rect x="1150" y="514" width="360" height="92" rx="10" fill="#fffaf1" stroke="#ead9bd"/>
+  <text x="1172" y="542" font-size="12" font-weight="700" fill="#76552d">Rejected?</text>
+  <text x="1172" y="568" class="step-copy">Staff corrects and resubmits;</text>
+  <text x="1172" y="585" class="step-copy">PM cannot approve own time.</text>
+  <rect x="1595" y="514" width="390" height="92" rx="10" fill="#f7f0e5" stroke="#d9c49f"/>
+  <text x="1618" y="542" font-size="12" font-weight="700" fill="#76552d">Segregation of duties</text>
+  <text x="1618" y="568" class="step-copy">Project Manager approves work; Finance</text>
+  <text x="1618" y="585" class="step-copy">issues invoices. Finance cannot approve time.</text>
+
+  <circle cx="343" cy="753" r="11" fill="#5b7c8a"/><text class="step-number" x="343" y="757" text-anchor="middle">7</text>
+  <text class="step-title" x="362" y="758">Record approval decisions</text>
+  <text class="step-copy" x="342" y="785">Lock approved time, retain expense receipts,</text>
+  <text class="step-copy" x="342" y="802">and write attributed audit events.</text>
+  <circle cx="783" cy="753" r="11" fill="#5b7c8a"/><text class="step-number" x="783" y="757" text-anchor="middle">8</text>
+  <text class="step-title" x="802" y="758">Assemble eligible invoice lines</text>
+  <text class="step-copy" x="782" y="785">Completed milestone(s) + approved billable</text>
+  <text class="step-copy" x="782" y="802">expenses + optional priced resold items.</text>
+  <circle cx="1258" cy="753" r="11" fill="#5b7c8a"/><text class="step-number" x="1258" y="757" text-anchor="middle">9</text>
+  <text class="step-title" x="1277" y="758">Calculate line tax &amp; totals</text>
+  <text class="step-copy" x="1257" y="785">Quantity, unit price, tax rate per line;</text>
+  <text class="step-copy" x="1257" y="802">JOD to 3 decimals; tax shown separately.</text>
+  <circle cx="1713" cy="753" r="11" fill="#b98543"/><text class="step-number" x="1713" y="757" text-anchor="middle">10</text>
+  <text class="step-title" x="1732" y="758">Keep e-invoicing boundary clear</text>
+  <text class="step-copy" x="1712" y="785">ERP v1 produces invoice content only.</text>
+  <text class="step-copy" x="1712" y="802">JoFotara submission stays on existing path.</text>
+
+  <circle cx="348" cy="978" r="11" fill="#b98543"/><text class="step-number" x="348" y="982" text-anchor="middle">11</text>
+  <text class="step-title" x="367" y="983">Enter vendor bill</text>
+  <text class="step-copy" x="347" y="1010">Vendor, bill/due date and amount;</text>
+  <text class="step-copy" x="347" y="1027">link to project when applicable.</text>
+  <circle cx="813" cy="978" r="11" fill="#b98543"/><text class="step-number" x="813" y="982" text-anchor="middle">12</text>
+  <text class="step-title" x="832" y="983">Review invoice draft</text>
+  <text class="step-copy" x="812" y="1010">Confirm buyer/seller details, date + time,</text>
+  <text class="step-copy" x="812" y="1027">line tax, net, tax and gross totals.</text>
+  <circle cx="1248" cy="978" r="11" fill="#b98543"/><text class="step-number" x="1248" y="982" text-anchor="middle">13</text>
+  <text class="step-title" x="1267" y="983">Issue invoice</text>
+  <text class="step-copy" x="1247" y="1010">Assign sequential, gapless number;</text>
+  <text class="step-copy" x="1247" y="1027">issued invoice is immutable (credit to correct).</text>
+  <circle cx="1688" cy="978" r="11" fill="#b98543"/><text class="step-number" x="1688" y="982" text-anchor="middle">14</text>
+  <text class="step-title" x="1707" y="983">Record client payment</text>
+  <text class="step-copy" x="1687" y="1010">Allow partial receipt; refuse overpayment;</text>
+  <text class="step-copy" x="1687" y="1027">show remaining balance and overdue status.</text>
+
+  <circle cx="388" cy="1207" r="11" fill="#718096"/><text class="step-number" x="388" y="1211" text-anchor="middle">15</text>
+  <text class="step-title" x="407" y="1212">Cost approved project time</text>
+  <text class="step-copy" x="387" y="1239">Approved hours × internal cost rate</text>
+  <text class="step-copy" x="387" y="1256">inform profitability—not invoice value.</text>
+  <circle cx="858" cy="1207" r="11" fill="#718096"/><text class="step-number" x="858" y="1211" text-anchor="middle">16</text>
+  <text class="step-title" x="877" y="1212">Combine project costs</text>
+  <text class="step-copy" x="857" y="1239">Non-billable expenses + project-linked</text>
+  <text class="step-copy" x="857" y="1256">vendor bills alongside approved time.</text>
+  <circle cx="1373" cy="1207" r="11" fill="#b98543"/><text class="step-number" x="1373" y="1211" text-anchor="middle">17</text>
+  <text class="step-title" x="1392" y="1212">Compare fee, cost &amp; invoiced</text>
+  <text class="step-copy" x="1372" y="1239">Project Manager sees own-project margin</text>
+  <text class="step-copy" x="1372" y="1256">in JOD and percent.</text>
+  <text x="1935" y="1220" text-anchor="middle" font-size="16" font-weight="750" fill="#76552d">Margin</text>
+  <text x="1935" y="1245" text-anchor="middle" font-size="11" fill="#665c50">feedback to pricing</text>
+
+  <path class="connector" d="M620 362 H675"/>
+  <path class="connector-gold" d="M990 362 V440 H1490 V362 H1530"/>
+  <path class="connector" d="M510 408 V475 H485 V514"/>
+  <path class="connector" d="M830 408 V480 H860 V514"/>
+  <path class="connector" d="M640 560 H650 V430 H1100 V408"/>
+  <path class="connector" d="M1030 560 H1038 V440 H1250 V408"/>
+  <path class="connector" d="M1207 408 V445 H1330 V514"/>
+  <path class="connector" d="M1150 560 H1070 V630 H860 V606"/>
+  <path class="connector" d="M1100 408 V690 H470 V730"/>
+  <path class="connector" d="M620 777 H760"/>
+  <path class="connector-gold" d="M1695 408 V700 H1035 V730"/>
+  <path class="connector-gold" d="M1115 777 H1235"/>
+  <path class="connector-gold" d="M1575 777 H1690"/>
+  <path class="connector" d="M955 825 V930 H952 V955"/>
+  <path class="connector-gold" d="M1405 825 V910 H952 V955"/>
+  <path class="connector-gold" d="M1115 1002 H1225"/>
+  <path class="connector-gold" d="M1560 1002 H1665"/>
+  <path class="connector" d="M470 825 V1150 H540 V1184"/>
+  <path class="connector" d="M650 1002 V1090 H1030 V1184"/>
+  <path class="connector" d="M1835 1050 V1090 H1530 V1184"/>
+  <path class="connector-gold" d="M720 1231 H835"/>
+  <path class="connector-gold" d="M1225 1231 H1350"/>
+  <path class="connector-gold" d="M1710 1231 H1800"/>
+
+  <text class="connector-label" x="1410" y="348">MILESTONE COMPLETE</text>
+  <text class="connector-label" x="790" y="420">TIME SUBMITTED</text>
+  <text class="connector-label" x="1335" y="484">RETURN WITH REASON</text>
+  <text class="connector-label" x="640" y="716">APPROVED BILLABLE EXPENSES ONLY</text>
+  <text class="connector-label" x="475" y="1143">APPROVED TIME + EXPENSE</text>
+  <text class="connector-label" x="1450" y="946">APPROVED DRAFT</text>
+  <text class="connector-label" x="1570" y="987">ISSUED</text>
+
+  <rect x="62" y="1382" width="2076" height="83" rx="12" fill="#fffaf1" stroke="#ead9bd"/>
+  <circle cx="92" cy="1413" r="11" fill="#b98543"/>
+  <text x="92" y="1417" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">i</text>
+  <text class="note-title" x="116" y="1417">V1 boundaries &amp; assumptions</text>
+  <text class="note-copy" x="116" y="1440">No general ledger or stock-level inventory. JoFotara electronic submission is deferred; the existing compliant route must remain active. Tax rates, statutory seller/buyer values, retention and recovery targets require company confirmation.</text>
+  <text x="64" y="1486" font-size="10" fill="#89939d">DRAFT PROCESS MAP  •  Illustrative workflow based on requirements draft  •  No production security, accounting, or statutory compliance is implied.</text>
+</svg>

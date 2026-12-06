@@ -1,71 +1,33 @@
 # Noor Ala Noor ERP Pilot
 
-A customer-specific ERP concept for Noor Ala Noor, shaped around the lighting,
-building automation, integrated-systems, project coordination, and post-install
-support areas described on the company's public website. It is a discussion
-prototype, not an official Noor Ala Noor system.
+A browser-only discussion prototype aligned to the supplied ERP v1 requirements for a services and project business. The design focuses on fixed-fee projects, milestone delivery, approval controls, transactional billing/payables, and project profitability—not stock management.
 
 ## Run the pilot
 
-Open `index.html` in a modern web browser. It is a self-contained HTML, CSS,
-and JavaScript demo; no install or server is required. Example clients,
-projects, products, prices, orders, stock, and campaign figures are fictional
-placeholders. Changes made during a session reset when the page is refreshed.
-Saving a valid sales order also creates an Active campaign record in the
-Marketing view, linked to the order and client. This prototype does not send
-email, ads, or other external messages.
+Open `index.html` in a modern browser. It is a self-contained HTML, CSS, and JavaScript demo; no install or server is required. All organizations, people, projects, amounts, receipts, and financial records are fictional examples. Changes made during a session reset when the page is refreshed.
 
-The interface uses a charcoal, warm-white, and muted gold palette. The
-company-specific workflow is a draft and should be validated with Noor Ala
-Noor before using real customer, supplier, project, or financial data.
+Use the **Demo role** selector to preview the four v1 perspectives: Administrator, Finance, Project Manager, and Staff. In this concept, Staff can submit time and expenses, Project Managers can review submissions for their own projects, and Finance handles invoices and payments. The role switcher and disabled views are illustrative UI only—not authentication or access control.
 
-This first version is a frontend prototype, not a production ERP. It has no
-database, user accounts, or Python backend. A future Python service can provide
-business logic, APIs, and persistent data while this web interface remains the
-browser-based frontend.
+## Requirements reflected
 
-## POC concept
+- Fixed-fee client projects with assigned teams and milestones, including a milestone-total versus project-fee check.
+- Receipt-backed project expenses with billable/non-billable flags and Project Manager approval.
+- Invoices based on completed milestones and approved billable expenses—not timesheets—with separate line tax, partial payments, balances, and sequential numbering on issue.
+- JOD amounts shown to three decimal places. The displayed tax rate and seller/buyer details are placeholders; confirm rates and statutory values with the company's accountant.
+- Vendor bills and payment tracking, with project-linked bills included in profitability.
+- Submitted and approved time, Project Manager approval, and project margin based on approved hours, an illustrative internal cost rate, non-billable expenses, and project-linked vendor bills.
+- The four role responsibilities, separation between Project Manager approvals and Finance billing, example audit events, and open company decisions.
 
-Demonstrate an operations workspace for a project-based lighting and
-integrated-systems business:
+The requirements' build order is M1 Users & Access → M2 Clients & Projects → M3 Expenses → M4 Billing → M5 Purchasing & Payables → M6 Time Tracking (built last). Time informs project profitability; it does not drive fixed-fee invoices.
 
-1. Review a dashboard of illustrative project, order, and stock indicators.
-2. Track example projects through design, client review, installation, and
-   support.
-3. Review a sample lighting and integrated-systems catalog and stock levels.
-4. Manage fictional client accounts, sales orders, and marketing campaigns.
-5. Review basic operational reports.
-
-This gives a business a concrete way to react to the idea without assuming
-every business works the same way. The screens, terminology, workflow, and
-priority modules can be adapted after learning how that business operates.
-
-## Possible areas to tailor
-
-- Project phases, design reviews, client approvals, and handoffs
-- Product catalog, supplier data, pricing, and stock locations
-- Site scheduling, installation, commissioning, and support visits
-- Quote-to-order, invoicing, and project profitability
-- Client handover, maintenance history, and operational reporting
-
-These are discussion areas for the POC, not a claim that the features are
-already implemented or connected to Noor Ala Noor's systems.
-
-## Discovery conversation
-
-Use the demo to ask:
-
-- Which project phases and approvals should the workspace reflect?
-- How do design, product selection, installation, and support hand off today?
-- Which product, supplier, and stock details are needed to prepare quotes?
-- What should teams see before a site visit or client handover?
-- Which workflow would be most valuable to pilot first?
-
-The answers can guide a focused next iteration rather than trying to build a
-one-size-fits-all ERP up front.
+The requirements also identify implementation and rollout targets that this mockup cannot verify: migrate and reconcile legacy/Excel data, support roughly 80 users, paginate lists and meet the two-second list-load goal, follow UTC/ISO 8601, test backups and restores, confirm recovery targets, and validate WCAG 2.1 AA accessibility. Security standards are design references, not a compliance claim.
 
 ## Process map
 
-See the [sales order to Marketing campaign process map](docs/process-maps/sales-order-to-marketing-process.svg)
-for the linked order and campaign flow. It ends when the campaign becomes
-active in the Marketing section; it does not represent an external message send.
+See the [Lucidchart-inspired project-to-profitability process map](docs/process-maps/erp-project-to-profitability.svg). It shows project setup, staff submissions, approval and correction paths, milestone billing, invoice/payment handling, vendor bills, and the profitability handoff. It also marks the JoFotara boundary and v1 build order.
+
+## V1 boundaries and prototype limitations
+
+Inventory/stock levels, general ledger, payroll, multi-currency UI, JoFotara submission, email invoice delivery, and CRM pipeline are not part of this v1 concept. The ERP's JoFotara integration is deferred; the company's existing compliant submission path must remain active.
+
+This is a frontend concept, not a production ERP. It has no database, real user accounts, server-side authorization, persistent audit log, secure file storage, accounting ledger, or government integration. The UI does not establish compliance with Jordanian tax rules, ISO/IEC standards, OWASP, NIST, or WCAG. The prototype exists to make the requirements and workflow concrete for discussion before implementation.

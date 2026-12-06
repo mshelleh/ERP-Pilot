@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5f2">
-  <title>Noor Ala Noor | Operations Workspace</title>
+  <title>Noor Ala Noor | Project ERP Pilot</title>
   <style>
     :root {
       color-scheme: light;
@@ -33,250 +33,130 @@
     button, input, select { font: inherit; }
     button { cursor: pointer; }
     .app { display: flex; min-height: 100vh; }
-
-    .sidebar {
-      position: fixed;
-      inset: 0 auto 0 0;
-      z-index: 3;
-      display: flex;
-      width: 248px;
-      flex-direction: column;
-      padding: 25px 16px 18px;
-      background: var(--navy);
-      color: #fff;
-    }
+    .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 3; display: flex; width: 248px; flex-direction: column; padding: 25px 16px 18px; background: var(--navy); color: #fff; }
     .brand { display: flex; align-items: center; gap: 11px; padding: 0 10px 31px; }
-    .brand-mark {
-      display: grid;
-      width: 36px;
-      height: 36px;
-      place-items: center;
-      border-radius: 11px;
-      background: var(--brand);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
-    .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -.3px; }
-    .brand-caption { margin-top: 2px; color: #aaa39c; font-size: 10px; letter-spacing: .9px; text-transform: uppercase; }
-    .nav-label { padding: 0 11px 10px; color: #8998b1; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: var(--brand); color: #fff; font-size: 15px; font-weight: 800; }
+    .brand-name { font-size: 15px; font-weight: 700; }
+    .brand-caption { margin-top: 3px; color: #aaa39c; font-size: 10px; letter-spacing: .9px; text-transform: uppercase; }
+    .nav-label { padding: 0 11px 10px; color: #aaa39c; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
     .nav-list { display: grid; gap: 5px; }
-    .nav-link {
-      display: flex;
-      width: 100%;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 12px;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      color: #bac5d7;
-      text-align: left;
-      font-size: 13px;
-      font-weight: 550;
-      transition: background .16s ease, color .16s ease;
-    }
-    .nav-link:hover { background: rgb(255 255 255 / 7%); color: #fff; }
+    .nav-link { display: flex; width: 100%; align-items: center; gap: 12px; padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; color: #d0cbc5; text-align: left; font-size: 12px; transition: background .16s ease, color .16s ease; }
+    .nav-link:hover:not(:disabled) { background: rgb(255 255 255 / 7%); color: #fff; }
     .nav-link.active { background: #373330; color: #fff; }
-    .nav-icon { display: grid; width: 17px; place-items: center; font-size: 16px; }
-    .nav-badge { margin-left: auto; padding: 2px 7px; border-radius: 20px; background: #49443f; color: #f1ece7; font-size: 10px; }
+    .nav-link:disabled { cursor: not-allowed; opacity: .43; }
+    .nav-icon { display: grid; width: 17px; place-items: center; font-size: 15px; }
+    .nav-badge { margin-left: auto; padding: 2px 7px; border-radius: 20px; background: #49443f; color: #f1ece7; font-size: 9px; }
     .sidebar-bottom { margin-top: auto; }
     .workspace-card { padding: 13px 12px; border: 1px solid #423d38; border-radius: 10px; background: rgb(255 255 255 / 3%); }
-    .workspace-title { color: #fff; font-size: 12px; font-weight: 650; }
-    .workspace-copy { margin-top: 5px; color: #aaa39c; font-size: 11px; line-height: 1.5; }
-    .profile { display: flex; align-items: center; gap: 10px; margin: 18px 5px 0; padding-top: 17px; border-top: 1px solid #423d38; }
-    .avatar { display: grid; width: 31px; height: 31px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #ffebe1; color: #9b4322; font-size: 11px; font-weight: 750; }
-    .profile-name { color: #eff3fb; font-size: 11px; font-weight: 650; }
-    .profile-role { margin-top: 3px; color: #aaa39c; font-size: 10px; }
-
+    .workspace-title { color: #fff; font-size: 11px; font-weight: 650; }
+    .workspace-copy { margin-top: 5px; color: #aaa39c; font-size: 10px; line-height: 1.5; }
+    .profile { display: flex; align-items: center; gap: 10px; margin: 15px 5px 0; padding-top: 14px; border-top: 1px solid #423d38; }
+    .avatar { display: grid; width: 31px; height: 31px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #ffebe1; color: #9b4322; font-size: 10px; font-weight: 750; }
+    .profile-name { color: #eff3fb; font-size: 10px; font-weight: 650; }
+    .profile-role { margin-top: 3px; color: #aaa39c; font-size: 9px; }
     .main { width: calc(100% - 248px); min-height: 100vh; margin-left: 248px; }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      display: flex;
-      height: 72px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 38px;
-      border-bottom: 1px solid var(--line);
-      background: rgb(255 255 255 / 93%);
-      backdrop-filter: blur(12px);
-    }
-    .breadcrumb { color: var(--muted); font-size: 12px; }
-    .breadcrumb strong { color: #49443f; font-weight: 600; }
-    .top-actions { display: flex; align-items: center; gap: 12px; }
-    .search-wrap { position: relative; }
-    .search-icon { position: absolute; top: 9px; left: 12px; color: #99a3b4; font-size: 14px; }
-    .search {
-      width: 205px;
-      height: 36px;
-      padding: 0 12px 0 34px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      outline: none;
-      background: #fff;
-      color: var(--ink);
-      font-size: 12px;
-    }
-    .search:focus, .field input:focus, .field select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgb(185 133 67 / 12%); }
-    .icon-button { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: white; color: #64728a; font-size: 16px; }
-    .icon-button:hover { background: #f8f6f3; }
-    .content { max-width: 1440px; margin: 0 auto; padding: 34px 38px 55px; }
-    .page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 25px; }
-    .page-heading h1 { margin: 0; font-size: 23px; font-weight: 720; letter-spacing: -.65px; }
-    .page-heading p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
-    .button {
-      display: inline-flex;
-      min-height: 37px;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 0 14px;
-      border: 1px solid transparent;
-      border-radius: 7px;
-      background: var(--brand);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 650;
-      box-shadow: 0 3px 8px rgb(185 133 67 / 20%);
-      transition: background .15s ease, transform .15s ease;
-    }
-    .button[hidden] { display: none; }
+    .topbar { position: sticky; top: 0; z-index: 2; display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 34px; border-bottom: 1px solid var(--line); background: rgb(255 255 255 / 95%); backdrop-filter: blur(12px); }
+    .breadcrumb { color: var(--muted); font-size: 11px; }
+    .breadcrumb strong { color: #49443f; font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .role-switch { display: grid; gap: 3px; color: var(--muted); font-size: 9px; }
+    .role-switch select { min-width: 138px; height: 33px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font-size: 10px; }
+    .content { max-width: 1440px; margin: 0 auto; padding: 30px 34px 50px; }
+    .page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 23px; }
+    .page-heading h1 { margin: 0; font-size: 22px; font-weight: 720; letter-spacing: -.5px; }
+    .page-heading p { max-width: 740px; margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .button { display: inline-flex; min-height: 35px; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border: 1px solid transparent; border-radius: 7px; background: var(--brand); color: #fff; font-size: 10px; font-weight: 650; box-shadow: 0 3px 8px rgb(185 133 67 / 20%); transition: background .15s ease, transform .15s ease; }
     .button:hover { transform: translateY(-1px); background: #9f6f35; }
+    .button:disabled { cursor: not-allowed; opacity: .55; transform: none; }
     .button-secondary { border-color: var(--line); background: #fff; color: #514c46; box-shadow: none; }
     .button-secondary:hover { background: #f8f6f3; }
-    .button-small { min-height: 29px; padding: 0 9px; font-size: 10px; }
-
-    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin-bottom: 19px; }
-    .stat-card, .panel, .table-panel, .customer-card { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: var(--shadow); }
-    .stat-card { min-height: 126px; padding: 17px 18px 14px; }
-    .stat-top { display: flex; align-items: center; justify-content: space-between; color: #68758a; font-size: 11px; font-weight: 550; }
-    .stat-icon { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 8px; background: var(--brand-soft); color: var(--brand); font-size: 15px; }
-    .stat-value { margin-top: 15px; font-size: 23px; font-weight: 720; letter-spacing: -.6px; }
-    .stat-foot { display: flex; align-items: center; gap: 5px; margin-top: 4px; color: var(--muted); font-size: 10px; }
-    .trend { color: var(--green); font-weight: 700; }
-    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .9fr); gap: 16px; margin-bottom: 17px; }
-    .panel { padding: 18px 19px; }
-    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
-    .panel-title { margin: 0; font-size: 13px; font-weight: 680; }
-    .panel-subtitle { margin-top: 4px; color: var(--muted); font-size: 10px; }
-    .select-compact { padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: #64728a; font-size: 10px; }
-    .chart-legend { display: flex; align-items: center; gap: 7px; color: #7d899d; font-size: 10px; }
-    .legend-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
-    .chart { display: flex; height: 180px; align-items: stretch; gap: 10px; padding: 14px 3px 0; border-bottom: 1px solid #eff1f5; }
-    .chart-column { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px; }
-    .chart-value { color: #8994a6; font-size: 9px; }
-    .chart-bar-wrap { display: flex; width: 100%; height: 132px; align-items: flex-end; justify-content: center; }
-    .chart-bar { width: min(28px, 72%); min-height: 10px; border-radius: 5px 5px 2px 2px; background: #e9d8bd; transition: background .15s ease; }
-    .chart-bar.current { background: var(--brand); }
-    .chart-label { padding-bottom: 10px; color: #8994a6; font-size: 9px; }
-    .stock-list { display: grid; gap: 0; }
-    .stock-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid #f0f2f6; }
-    .stock-item:first-child { padding-top: 0; border-top: 0; }
-    .stock-name { font-size: 11px; font-weight: 600; }
-    .stock-sku { margin-top: 4px; color: var(--muted); font-size: 10px; }
-    .stock-qty { text-align: right; font-size: 11px; font-weight: 650; }
-    .stock-qty small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; font-weight: 450; }
-    .stock-qty.low { color: var(--red); }
-
+    .button-danger { border-color: #f1d2d5; background: #fff; color: var(--red); box-shadow: none; }
+    .button-small { min-height: 27px; padding: 0 8px; font-size: 9px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 16px; }
+    .stat-card, .panel, .table-panel, .info-card { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: var(--shadow); }
+    .stat-card { min-height: 111px; padding: 15px 16px 12px; }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; color: #68716b; font-size: 10px; }
+    .stat-icon { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 8px; background: var(--brand-soft); color: var(--brand); font-size: 14px; }
+    .stat-value { margin-top: 12px; font-size: 21px; font-weight: 720; letter-spacing: -.5px; }
+    .stat-foot { margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, .8fr); gap: 14px; margin-bottom: 15px; }
+    .panel { padding: 16px 17px; }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .panel-title, .table-title { margin: 0; font-size: 12px; font-weight: 680; }
+    .panel-subtitle { margin-top: 4px; color: var(--muted); font-size: 9px; }
     .table-panel { overflow: hidden; }
-    .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 19px; }
-    .table-title { margin: 0; font-size: 13px; font-weight: 680; }
+    .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 17px; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
-    thead { background: #fafbfe; }
-    th { padding: 10px 17px; color: #8994a6; font-size: 9px; font-weight: 650; letter-spacing: .5px; text-transform: uppercase; }
-    td { padding: 12px 17px; border-top: 1px solid #f0f2f6; color: #59667b; font-size: 10px; }
-    .cell-primary { color: #29374e; font-weight: 650; }
-    .cell-muted { margin-top: 4px; color: #98a1b0; font-size: 9px; }
-    .status { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 20px; font-size: 9px; font-weight: 620; }
+    thead { background: #faf9f7; }
+    th { padding: 9px 14px; color: #89847e; font-size: 8px; font-weight: 700; letter-spacing: .55px; text-transform: uppercase; }
+    td { padding: 11px 14px; border-top: 1px solid #f0eeeb; color: #625e59; font-size: 9px; vertical-align: middle; }
+    .cell-primary { color: #33312e; font-weight: 650; }
+    .cell-muted { margin-top: 3px; color: #918b84; font-size: 8px; }
+    .status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border-radius: 20px; font-size: 8px; font-weight: 650; }
     .status::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ""; }
-    .status-processing { background: var(--amber-soft); color: var(--amber); }
-    .status-fulfilled { background: var(--green-soft); color: var(--green); }
-    .status-quote { background: var(--brand-soft); color: #a44c29; }
-    .status-cancelled { background: var(--red-soft); color: var(--red); }
-    .status-active { background: var(--green-soft); color: var(--green); }
-    .status-scheduled { background: var(--amber-soft); color: var(--amber); }
-    .status-completed { background: #f2f1ef; color: #69645e; }
-    .status-design { background: #f1eff9; color: #66568f; }
-    .status-installation { background: var(--amber-soft); color: var(--amber); }
-    .status-review { background: var(--brand-soft); color: #8d632f; }
-    .status-support { background: var(--green-soft); color: var(--green); }
-    .text-link { padding: 3px 0; border: 0; background: none; color: #9f6f35; font-size: 10px; font-weight: 600; }
-    .empty-state { padding: 35px 20px; color: var(--muted); text-align: center; font-size: 12px; }
-    .section-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-    .customer-card { display: flex; align-items: center; gap: 12px; padding: 17px; }
-    .customer-card .avatar { width: 38px; height: 38px; }
-    .customer-detail { min-width: 0; flex: 1; }
-    .customer-company { overflow: hidden; color: #29374e; font-size: 12px; font-weight: 650; text-overflow: ellipsis; }
-    .customer-contact { margin-top: 4px; color: var(--muted); font-size: 10px; }
-    .customer-orders { color: #68758a; font-size: 10px; text-align: right; }
-    .report-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-bottom: 16px; }
-    .report-card { padding: 17px 18px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-    .report-label { color: var(--muted); font-size: 10px; }
-    .report-value { margin-top: 11px; font-size: 20px; font-weight: 700; }
-    .report-note { margin-top: 5px; color: var(--green); font-size: 10px; }
-    .notice { margin-top: 17px; padding: 12px 14px; border: 1px solid #e8eefc; border-radius: 7px; background: #f7f9ff; color: #68758a; font-size: 10px; line-height: 1.55; }
-    .notice strong { color: #394b70; }
-    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 6; max-width: min(360px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 8px; background: #1d2c46; color: white; font-size: 12px; box-shadow: 0 10px 30px rgb(22 34 55 / 22%); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
+    .status-pending, .status-in-progress, .status-partial { background: var(--amber-soft); color: var(--amber); }
+    .status-active, .status-approved, .status-paid, .status-completed, .status-issued { background: var(--green-soft); color: var(--green); }
+    .status-rejected, .status-overdue { background: var(--red-soft); color: var(--red); }
+    .status-planned, .status-draft, .status-open { background: #f1efec; color: #706a63; }
+    .status-deactivated { background: #f1efec; color: #706a63; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+    .text-link { padding: 3px 0; border: 0; background: none; color: #9f6f35; font-size: 9px; font-weight: 650; }
+    .section-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .info-card { padding: 15px 16px; }
+    .info-card h2 { margin: 0; font-size: 11px; }
+    .info-card p, .info-card li { color: var(--muted); font-size: 9px; line-height: 1.55; }
+    .info-card ul { margin: 9px 0 0; padding-left: 17px; }
+    .notice { margin-top: 14px; padding: 11px 13px; border: 1px solid #ead9bd; border-radius: 7px; background: #fffaf1; color: #665c50; font-size: 9px; line-height: 1.6; }
+    .notice strong { color: #76552d; }
+    .role-banner { margin-bottom: 14px; padding: 9px 11px; border: 1px solid #e8e2d9; border-radius: 7px; background: #fff; color: #6a645d; font-size: 9px; line-height: 1.5; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px 16px 16px; border-top: 1px solid var(--line); }
+    .field { display: grid; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #625e59; font-size: 9px; font-weight: 650; }
+    .field input, .field select { width: 100%; min-height: 33px; padding: 0 9px; border: 1px solid #e1ddd8; border-radius: 6px; outline: none; background: #fff; color: var(--ink); font-size: 9px; }
+    .field input:focus, .field select:focus, .role-switch select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgb(185 133 67 / 12%); }
+    .field.check { display: flex; align-items: center; align-self: end; gap: 7px; min-height: 33px; }
+    .field.check input { width: 14px; min-height: 14px; }
+    .form-footer { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 12px; }
+    .form-hint { color: var(--muted); font-size: 8px; }
+    .empty-state { padding: 30px 18px; color: var(--muted); text-align: center; font-size: 10px; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 6; max-width: min(390px, calc(100vw - 32px)); padding: 11px 14px; border-radius: 8px; background: #292725; color: white; font-size: 10px; box-shadow: 0 10px 30px rgb(22 34 55 / 22%); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
-
-    dialog { width: min(470px, calc(100vw - 30px)); padding: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); box-shadow: 0 20px 70px rgb(18 30 51 / 25%); }
-    dialog::backdrop { background: rgb(19 31 51 / 42%); backdrop-filter: blur(2px); }
-    .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; padding: 21px 22px 16px; border-bottom: 1px solid var(--line); }
-    .dialog-head h2 { margin: 0; font-size: 16px; }
-    .dialog-head p { margin: 5px 0 0; color: var(--muted); font-size: 10px; }
-    .close-button { display: grid; width: 28px; height: 28px; place-items: center; border: 0; border-radius: 6px; background: #f5f2ee; color: #6b655e; font-size: 16px; }
-    .dialog-body { display: grid; gap: 14px; padding: 19px 22px; }
-    .field { display: grid; gap: 6px; }
-    .field label { color: #59667b; font-size: 10px; font-weight: 650; }
-    .field input, .field select { width: 100%; height: 38px; padding: 0 10px; border: 1px solid #e1e6ef; border-radius: 6px; outline: none; background: #fff; color: #34425a; font-size: 11px; }
-    .form-row { display: grid; grid-template-columns: 1fr 100px; gap: 12px; }
-    .order-summary { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 7px; background: #f6f8fc; color: #66748b; font-size: 10px; }
-    .order-summary strong { color: #29374e; font-size: 15px; }
-    .form-error { min-height: 14px; color: var(--red); font-size: 10px; }
-    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px 19px; border-top: 1px solid var(--line); }
-
     @media (max-width: 1050px) {
       .sidebar { width: 215px; }
       .main { width: calc(100% - 215px); margin-left: 215px; }
-      .content { padding-right: 25px; padding-left: 25px; }
-      .topbar { padding-right: 25px; padding-left: 25px; }
+      .content { padding-right: 23px; padding-left: 23px; }
+      .topbar { padding-right: 23px; padding-left: 23px; }
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 760px) {
-      .sidebar { position: static; width: 64px; flex: 0 0 64px; padding: 17px 8px; }
-      .brand { justify-content: center; padding: 0 0 25px; }
+      .sidebar { position: static; width: 58px; flex: 0 0 58px; padding: 15px 6px; }
+      .brand { justify-content: center; padding: 0 0 22px; }
       .brand-copy, .nav-label, .nav-link span:not(.nav-icon), .workspace-card, .profile-copy { display: none; }
-      .nav-list { gap: 7px; }
+      .nav-list { gap: 6px; }
       .nav-link { justify-content: center; padding: 11px 0; }
-      .nav-icon { width: auto; font-size: 18px; }
-      .profile { justify-content: center; margin: 15px 0 0; padding-top: 14px; }
-      .main { width: calc(100% - 64px); margin-left: 0; }
-      .topbar { height: 62px; padding: 0 17px; }
-      .search { width: 155px; }
-      .content { padding: 25px 17px 40px; }
-      .dashboard-grid { grid-template-columns: 1fr; }
-      .section-grid { grid-template-columns: 1fr; }
-      .report-grid { grid-template-columns: 1fr; }
-      .page-heading h1 { font-size: 20px; }
+      .nav-icon { width: auto; font-size: 16px; }
+      .profile { justify-content: center; margin: 13px 0 0; padding-top: 12px; }
+      .main { width: calc(100% - 58px); margin-left: 0; }
+      .topbar { min-height: 61px; padding: 8px 14px; }
+      .role-switch select { min-width: 115px; }
+      .content { padding: 22px 14px 35px; }
+      .dashboard-grid, .section-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
-      .topbar { padding: 0 12px; }
-      .search-wrap { display: none; }
-      .content { padding-right: 12px; padding-left: 12px; }
-      .stats-grid { gap: 9px; }
-      .stat-card { min-height: 112px; padding: 13px; }
-      .stat-value { font-size: 19px; }
+      .breadcrumb { font-size: 9px; }
+      .topbar { gap: 7px; padding-right: 9px; padding-left: 9px; }
+      .role-switch select { min-width: 96px; max-width: 110px; font-size: 9px; }
+      .content { padding-right: 10px; padding-left: 10px; }
+      .stats-grid { gap: 8px; }
+      .stat-card { min-height: 102px; padding: 12px; }
+      .stat-value { font-size: 17px; }
       .page-heading { align-items: center; }
-      .page-heading p { max-width: 230px; line-height: 1.45; }
-      .page-heading .button { min-height: 34px; padding: 0 9px; font-size: 10px; white-space: nowrap; }
-      .panel { padding: 15px 13px; }
-      .table-toolbar { padding: 14px; }
-      th, td { padding-right: 12px; padding-left: 12px; }
-      .form-row { grid-template-columns: 1fr 82px; }
+      .page-heading h1 { font-size: 19px; }
+      .page-heading p { font-size: 10px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full, .form-footer { grid-column: auto; }
     }
   </style>
 </head>
@@ -286,30 +166,30 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">N</div>
         <div class="brand-copy">
-            <div class="brand-name">Noor Ala Noor</div>
-            <div class="brand-caption">Lighting & smart systems</div>
+          <div class="brand-name">Noor Ala Noor</div>
+          <div class="brand-caption">Project ERP pilot</div>
         </div>
       </div>
       <div class="nav-label">Workspace</div>
-      <nav class="nav-list">
-        <button class="nav-link active" type="button" data-view="dashboard" aria-label="Overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Overview</span></button>
-        <button class="nav-link" type="button" data-view="projects" aria-label="Projects"><span class="nav-icon" aria-hidden="true">⌂</span><span>Projects</span><span class="nav-badge" id="active-project-badge">4</span></button>
-        <button class="nav-link" type="button" data-view="orders" aria-label="Sales orders"><span class="nav-icon" aria-hidden="true">▤</span><span>Sales orders</span><span class="nav-badge" id="open-order-badge">3</span></button>
-        <button class="nav-link" type="button" data-view="inventory" aria-label="Inventory"><span class="nav-icon" aria-hidden="true">▦</span><span>Inventory</span></button>
-        <button class="nav-link" type="button" data-view="customers" aria-label="Customers"><span class="nav-icon" aria-hidden="true">♧</span><span>Customers</span></button>
-        <button class="nav-link" type="button" data-view="marketing" aria-label="Marketing"><span class="nav-icon" aria-hidden="true">◈</span><span>Marketing</span></button>
-        <button class="nav-link" type="button" data-view="reports" aria-label="Reports"><span class="nav-icon" aria-hidden="true">▥</span><span>Reports</span></button>
+      <nav class="nav-list" aria-label="ERP modules">
+        <button class="nav-link active" type="button" data-view="dashboard" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Overview</span></button>
+        <button class="nav-link" type="button" data-view="projects"><span class="nav-icon" aria-hidden="true">▧</span><span>Clients & projects</span><span class="nav-badge" id="project-badge"></span></button>
+        <button class="nav-link" type="button" data-view="expenses"><span class="nav-icon" aria-hidden="true">↗</span><span>Expenses</span><span class="nav-badge" id="expense-badge"></span></button>
+        <button class="nav-link" type="button" data-view="billing"><span class="nav-icon" aria-hidden="true">▤</span><span>Billing & receivables</span></button>
+        <button class="nav-link" type="button" data-view="payables"><span class="nav-icon" aria-hidden="true">⇥</span><span>Purchasing & payables</span></button>
+        <button class="nav-link" type="button" data-view="time"><span class="nav-icon" aria-hidden="true">◷</span><span>Time & profitability</span></button>
+        <button class="nav-link" type="button" data-view="access"><span class="nav-icon" aria-hidden="true">⚙</span><span>Users & audit</span></button>
       </nav>
       <div class="sidebar-bottom">
         <div class="workspace-card">
-          <div class="workspace-title">Customer pilot</div>
-          <div class="workspace-copy">Amman-based pilot for lighting, automation and integrated-systems projects. Company history: since 1967.</div>
+          <div class="workspace-title">Services / projects · JOD</div>
+          <div class="workspace-copy">Fixed-fee work, milestone billing, approvals and project cost visibility. All records shown are fictional.</div>
         </div>
         <div class="profile">
-          <div class="avatar" aria-hidden="true">NA</div>
+          <div class="avatar" id="profile-avatar" aria-hidden="true">DK</div>
           <div class="profile-copy">
-            <div class="profile-name">Noor Ala Noor</div>
-            <div class="profile-role">Operations workspace</div>
+            <div class="profile-name" id="profile-name">Dana Khalil</div>
+            <div class="profile-role" id="profile-role">Project Manager · demo view</div>
           </div>
         </div>
       </div>
@@ -319,125 +199,134 @@
       <header class="topbar">
         <div class="breadcrumb">Noor Ala Noor <span aria-hidden="true"> / </span> <strong id="breadcrumb-current">Overview</strong></div>
         <div class="top-actions">
-          <label class="search-wrap">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input class="search" id="global-search" type="search" placeholder="Search this view..." aria-label="Search current view">
+          <label class="role-switch" for="role-select">DEMO ROLE
+            <select id="role-select" aria-label="Switch illustrative demo role">
+              <option value="pm">Project Manager</option>
+              <option value="staff">Staff</option>
+              <option value="finance">Finance</option>
+              <option value="admin">Administrator</option>
+            </select>
           </label>
-          <button class="icon-button" id="help-button" type="button" aria-label="About this pilot">?</button>
         </div>
       </header>
       <div class="content">
         <div class="page-heading">
           <div>
-            <h1 id="page-title">Noor Ala Noor overview</h1>
-            <p id="page-description">A project pulse across lighting, automation and on-site support.</p>
+            <h1 id="page-title">Project operations overview</h1>
+            <p id="page-description">Fixed-fee engagements, pending approvals and delivery health. Sample data only.</p>
           </div>
-          <button class="button" id="new-order-button" type="button"><span aria-hidden="true">＋</span> New sales order</button>
         </div>
         <div id="view-container"></div>
       </div>
     </main>
   </div>
-
-  <dialog id="order-dialog" aria-labelledby="dialog-title">
-    <form id="order-form">
-      <div class="dialog-head">
-        <div>
-          <h2 id="dialog-title">Create a sales order</h2>
-          <p>Choose a client and an available product or system for this order.</p>
-        </div>
-        <button class="close-button" id="close-dialog" type="button" aria-label="Close dialog">×</button>
-      </div>
-      <div class="dialog-body">
-        <div class="field">
-          <label for="order-customer">Client</label>
-          <select id="order-customer" required></select>
-        </div>
-        <div class="field">
-          <label for="order-product">Product or system</label>
-          <select id="order-product" required></select>
-        </div>
-        <div class="form-row">
-          <div class="field">
-            <label for="order-quantity">Quantity</label>
-            <input id="order-quantity" type="number" min="1" value="1" required>
-          </div>
-          <div class="field">
-            <label>Available</label>
-            <input id="available-stock" type="text" value="—" readonly aria-label="Available stock">
-          </div>
-        </div>
-        <div class="order-summary"><span>Estimated order total</span><strong id="order-total">$0.00</strong></div>
-        <div class="form-error" id="form-error" role="alert"></div>
-      </div>
-      <div class="dialog-actions">
-        <button class="button button-secondary" id="cancel-order" type="button">Cancel</button>
-        <button class="button" type="submit">Create order</button>
-      </div>
-    </form>
-  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const customers = [
-      { id: "c1", name: "Maple Court Residence", contact: "Lina Haddad", email: "lina@maplecourt.example", initials: "MC" },
-      { id: "c2", name: "Cedar Lane Hospitality", contact: "Omar Nasser", email: "omar@cedarlane.example", initials: "CL" },
-      { id: "c3", name: "Northline Offices", contact: "Rana Saleh", email: "rana@northline.example", initials: "NO" },
-      { id: "c4", name: "Harborview Villa", contact: "Yousef Khalil", email: "yousef@harborview.example", initials: "HV" },
-      { id: "c5", name: "Foundry Showroom", contact: "Maya Darwish", email: "maya@foundry.example", initials: "FS" }
-    ];
-
-    const products = [
-      { id: "p1", name: "Architectural LED downlight", sku: "LGT-104", category: "Lighting", price: 95, stock: 7, reorderAt: 10 },
-      { id: "p2", name: "KNX room controller", sku: "CTL-208", category: "Building automation", price: 240, stock: 42, reorderAt: 12 },
-      { id: "p3", name: "DALI dimming gateway", sku: "CTL-031", category: "Lighting controls", price: 360, stock: 8, reorderAt: 15 },
-      { id: "p4", name: "Smart blind actuator", sku: "AUT-412", category: "Shading & automation", price: 175, stock: 21, reorderAt: 8 },
-      { id: "p5", name: "Audio zone amplifier", sku: "AUD-115", category: "Integrated audio", price: 420, stock: 16, reorderAt: 8 },
-      { id: "p6", name: "Energy monitoring interface", sku: "ENE-520", category: "Energy management", price: 135, stock: 5, reorderAt: 10 }
-    ];
-
-    const orders = [
-      { id: "SO-2410", customerId: "c2", date: "2026-12-04", item: "KNX room controllers × 12", amount: 2880, status: "Processing" },
-      { id: "SO-2409", customerId: "c1", date: "2026-12-04", item: "Architectural downlights × 8", amount: 760, status: "Processing" },
-      { id: "SO-2408", customerId: "c3", date: "2026-12-03", item: "DALI dimming gateways × 5", amount: 1800, status: "Processing" },
-      { id: "SO-2407", customerId: "c4", date: "2026-12-02", item: "Project lighting package × 16", amount: 1520, status: "Fulfilled" },
-      { id: "SO-2406", customerId: "c5", date: "2026-12-01", item: "Audio zone amplifiers × 3", amount: 1260, status: "Fulfilled" },
-      { id: "SO-2405", customerId: "c1", date: "2026-11-29", item: "Smart blind actuators × 4", amount: 700, status: "Fulfilled" }
-    ];
-
-    const projects = [
-      { id: "PR-2410", customerId: "c1", name: "Maple Court Residence", solution: "Lighting design & KNX controls", stage: "Design", targetDate: "2026-12-12", value: 18500 },
-      { id: "PR-2407", customerId: "c2", name: "Cedar Lane Guest Rooms", solution: "Lighting & room automation", stage: "Installation", targetDate: "2026-12-16", value: 42600 },
-      { id: "PR-2404", customerId: "c3", name: "Northline Office Fit-out", solution: "Lighting, shading & climate", stage: "Client review", targetDate: "2026-12-10", value: 26800 },
-      { id: "PR-2399", customerId: "c4", name: "Harborview Villa", solution: "Lighting & energy monitoring", stage: "Support", targetDate: "2026-12-09", value: 11200 },
-      { id: "PR-2396", customerId: "c5", name: "Foundry Showroom", solution: "Lighting controls & audio", stage: "Complete", targetDate: "2026-12-04", value: 31900 }
-    ];
-
-    const marketingCampaigns = [
-      { id: "MC-1001", name: "Lighting design portfolio", channel: "Social media", status: "Active", audience: 8400, leads: 42, budget: 420 },
-      { id: "MC-1002", name: "Smart home consultation guide", channel: "Website", status: "Active", audience: 2150, leads: 28, budget: 300 },
-      { id: "MC-1003", name: "Hospitality controls briefing", channel: "Email", status: "Scheduled", audience: 740, leads: 12, budget: 160 },
-      { id: "MC-1004", name: "Post-installation care", channel: "Email", status: "Completed", audience: 560, leads: 18, budget: 90 }
-    ];
-
-    const viewMeta = {
-      dashboard: { nav: "Overview", title: "Noor Ala Noor overview", description: "A project pulse across lighting, automation and on-site support." },
-      projects: { nav: "Projects", title: "Projects", description: "Coordinate lighting and integrated-systems work from design through support." },
-      orders: { nav: "Sales orders", title: "Sales orders", description: "Follow each order from entry through fulfillment." },
-      inventory: { nav: "Inventory", title: "Product inventory", description: "Track example lighting, controls and integrated-systems stock." },
-      customers: { nav: "Customers", title: "Client accounts", description: "Keep project contacts and account activity in one place." },
-      marketing: { nav: "Marketing", title: "Marketing", description: "Review illustrative campaigns for lighting and integrated solutions." },
-      reports: { nav: "Reports", title: "Reports", description: "Review example project, order and inventory indicators." }
+    const users = {
+      pm: { name: "Dana Khalil", initials: "DK", label: "Project Manager" },
+      staff: { name: "Sami Haddad", initials: "SH", label: "Staff" },
+      finance: { name: "Nora Saleh", initials: "NS", label: "Finance" },
+      admin: { name: "Maya Darwish", initials: "MD", label: "Administrator" }
     };
-
+    const clients = [
+      { id: "c1", name: "Copperleaf Offices", contact: "Rana Haddad", email: "rana@copperleaf.example", billingAddress: "Amman, Jordan", taxNumber: "Example buyer tax ID" },
+      { id: "c2", name: "Cedar Grove Hospitality", contact: "Omar Nasser", email: "omar@cedargrove.example", billingAddress: "Amman, Jordan", taxNumber: "Example buyer tax ID" },
+      { id: "c3", name: "Hilltop Residence", contact: "Lina Saleh", email: "lina@hilltop.example", billingAddress: "Amman, Jordan", taxNumber: "Example buyer tax ID" }
+    ];
+    const userAccounts = [
+      { id: "U-001", name: "Maya Darwish", email: "maya@noor.example", role: "Administrator", status: "Active" },
+      { id: "U-002", name: "Nora Saleh", email: "nora@noor.example", role: "Finance", status: "Active" },
+      { id: "U-003", name: "Dana Khalil", email: "dana@noor.example", role: "Project Manager", status: "Active" },
+      { id: "U-004", name: "Leen Haddad", email: "leen@noor.example", role: "Project Manager", status: "Active" },
+      { id: "U-005", name: "Sami Haddad", email: "sami@noor.example", role: "Staff", status: "Active" },
+      { id: "U-006", name: "Omar Nasser", email: "omar@noor.example", role: "Staff", status: "Active" },
+      { id: "U-007", name: "Yousef Khalil", email: "yousef@noor.example", role: "Staff", status: "Deactivated" }
+    ];
+    const projects = [
+      {
+        id: "PR-26018", clientId: "c1", name: "Office lighting & controls design", manager: "Dana Khalil", currency: "JOD",
+        team: ["Sami Haddad", "Nora Saleh"], feeMilli: 42000000, startDate: "2026-10-01", endDate: "2027-01-30", status: "Active",
+        milestones: [
+          { id: "PR-26018-M1", name: "Design approval", amountMilli: 15000000, due: "2026-12-10", status: "Completed" },
+          { id: "PR-26018-M2", name: "Installation & commissioning", amountMilli: 17000000, due: "2027-01-15", status: "In progress" },
+          { id: "PR-26018-M3", name: "Client handover", amountMilli: 10000000, due: "2027-01-30", status: "Planned" }
+        ]
+      },
+      {
+        id: "PR-26022", clientId: "c2", name: "Guest-room automation upgrade", manager: "Leen Haddad", currency: "JOD",
+        team: ["Omar Nasser"], feeMilli: 26500000, startDate: "2026-10-15", endDate: "2027-01-22", status: "Active",
+        milestones: [
+          { id: "PR-26022-M1", name: "Systems design", amountMilli: 12000000, due: "2026-12-08", status: "Completed" },
+          { id: "PR-26022-M2", name: "Site commissioning", amountMilli: 14500000, due: "2027-01-22", status: "Planned" }
+        ]
+      },
+      {
+        id: "PR-26007", clientId: "c3", name: "Residential energy consultation", manager: "Dana Khalil", currency: "JOD",
+        team: ["Sami Haddad", "Yousef Khalil"], feeMilli: 12000000, startDate: "2026-09-01", endDate: "2026-11-18", status: "Closed",
+        milestones: [
+          { id: "PR-26007-M1", name: "Assessment & handover", amountMilli: 12000000, due: "2026-11-18", status: "Completed" }
+        ]
+      }
+    ];
+    const expenses = [
+      { id: "EX-031", projectId: "PR-26018", owner: "Sami Haddad", date: "2026-12-04", description: "Site survey travel", category: "Travel", amountMilli: 45500, currency: "JOD", billable: true, status: "Pending", receipt: "receipt-031.pdf" },
+      { id: "EX-029", projectId: "PR-26022", owner: "Omar Nasser", date: "2026-12-02", description: "Commissioning materials", category: "Materials", amountMilli: 320250, currency: "JOD", billable: true, status: "Approved", receipt: "receipt-029.pdf" },
+      { id: "EX-026", projectId: "PR-26018", owner: "Sami Haddad", date: "2026-11-28", description: "Client workshop travel", category: "Travel", amountMilli: 28125, currency: "JOD", billable: false, status: "Approved", receipt: "receipt-026.jpg" }
+    ];
+    const timeEntries = [
+      { id: "TM-118", projectId: "PR-26018", owner: "Sami Haddad", date: "2026-12-03", hours: 6, description: "Lighting layout coordination", status: "Approved" },
+      { id: "TM-121", projectId: "PR-26018", owner: "Sami Haddad", date: "2026-12-05", hours: 2.5, description: "Client design revisions", status: "Pending" },
+      { id: "TM-115", projectId: "PR-26007", owner: "Sami Haddad", date: "2026-11-17", hours: 8, description: "Energy assessment", status: "Approved" },
+      { id: "TM-009", projectId: "PR-26007", owner: "Yousef Khalil", date: "2026-11-12", hours: 4, description: "Site consultation", status: "Approved" },
+      { id: "TM-120", projectId: "PR-26022", owner: "Omar Nasser", date: "2026-12-04", hours: 5, description: "Systems commissioning", status: "Pending" }
+    ];
+    const vendorBills = [
+      { id: "VB-2026-044", vendor: "Amman Controls Services", projectId: "PR-26018", date: "2026-12-01", due: "2026-12-20", amountMilli: 2200000, paidMilli: 0, currency: "JOD", payments: [] },
+      { id: "VB-2026-041", vendor: "Design Software Co.", projectId: "PR-26022", date: "2026-11-25", due: "2026-12-05", amountMilli: 85500, paidMilli: 85500, currency: "JOD", payments: [{ date: "2026-12-04", amountMilli: 85500, currency: "JOD", method: "Bank transfer" }] }
+    ];
+    const invoices = [
+      {
+        number: "INV-2026-001", projectId: "PR-26018", currency: "JOD", issueTime: "2026-12-03T07:30:00Z",
+        externalUuid: null, qrCode: null, submissionStatus: null, submittedAt: null,
+        lines: [{ id: "PR-26018-M1", description: "Design approval milestone", quantity: 1, unitPriceMilli: 15000000, taxRate: 16, currency: "JOD" }],
+        paidMilli: 10000000, payments: [{ date: "2026-12-04", amountMilli: 10000000, currency: "JOD", method: "Bank transfer" }], status: "Issued"
+      }
+    ];
+    const auditLog = [
+      { date: "2026-12-05 09:14", user: "Dana Khalil", action: "Approved time entry TM-118", record: "Time" },
+      { date: "2026-12-03 10:30", user: "Nora Saleh", action: "Issued invoice INV-2026-001", record: "Invoice" },
+      { date: "2026-12-02 14:06", user: "Dana Khalil", action: "Approved expense EX-029", record: "Expense" }
+    ];
+    const internalCostRateMilli = 32000;
+    const demoTaxRate = 16;
+    const allowedViews = {
+      dashboard: ["admin", "finance", "pm", "staff"],
+      projects: ["admin", "finance", "pm", "staff"],
+      expenses: ["admin", "finance", "pm", "staff"],
+      billing: ["admin", "finance"],
+      payables: ["admin", "finance"],
+      time: ["admin", "pm", "staff"],
+      access: ["admin"]
+    };
+    const viewMeta = {
+      dashboard: { nav: "Overview", title: "Project operations overview", description: "Fixed-fee engagements, approvals and delivery health. Sample data only." },
+      projects: { nav: "Clients & projects", title: "Clients & projects", description: "Agreed project fees, assigned teams, dates and milestone schedules." },
+      expenses: { nav: "Expenses", title: "Expenses", description: "Receipt-backed project expenses routed to the Project Manager for approval." },
+      billing: { nav: "Billing & receivables", title: "Billing & receivables", description: "Invoice completed milestones and approved billable expenses; record payments and outstanding balances." },
+      payables: { nav: "Purchasing & payables", title: "Purchasing & payables", description: "Track vendor bills, due dates, payments and costs linked to projects." },
+      time: { nav: "Time & profitability", title: "Time & profitability", description: "Approved effort informs project costs and margin; it does not generate invoices." },
+      access: { nav: "Users & audit", title: "Users & audit", description: "The four v1 roles, illustrative audit events and open configuration decisions." }
+    };
+    let activeRole = "pm";
     let activeView = "dashboard";
-    let nextOrderNumber = 2411;
-    let nextCampaignNumber = 1005;
+    let nextExpense = 32;
+    let nextTime = 122;
+    let nextInvoiceSequence = 2;
+    let nextDraftKey = 1;
     let toastTimer;
     const viewContainer = document.getElementById("view-container");
-    const searchInput = document.getElementById("global-search");
-    const dialog = document.getElementById("order-dialog");
-    const quantityInput = document.getElementById("order-quantity");
+    const moneyFormat = new Intl.NumberFormat("en-JO", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 
     function escapeHtml(value) {
       return String(value).replace(/[&<>"']/g, (character) => ({
@@ -445,221 +334,67 @@
       })[character]);
     }
 
-    function money(value) {
-      return new Intl.NumberFormat("en-JO", { style: "currency", currency: "JOD", maximumFractionDigits: 0 }).format(value);
+    function money(amountMilli) {
+      return `JOD ${moneyFormat.format(amountMilli / 1000)}`;
     }
 
-    function customerFor(order) {
-      return customers.find((customer) => customer.id === order.customerId);
+    function parseMilli(value) {
+      const match = String(value).trim().match(/^(\d+)(?:\.(\d{1,3}))?$/);
+      if (!match) return null;
+      return Number(match[1]) * 1000 + Number((match[2] || "").padEnd(3, "0"));
+    }
+
+    function clientFor(project) {
+      return clients.find((client) => client.id === project.clientId);
+    }
+
+    function projectFor(id) {
+      return projects.find((project) => project.id === id);
+    }
+
+    function visibleProjects() {
+      if (activeRole === "pm") return projects.filter((project) => project.manager === users.pm.name);
+      if (activeRole === "staff") return projects.filter((project) => project.team.includes(users.staff.name));
+      return projects;
+    }
+
+    function visibleExpenses() {
+      if (activeRole === "pm") return expenses.filter((expense) => projectFor(expense.projectId)?.manager === users.pm.name);
+      if (activeRole === "staff") return expenses.filter((expense) => expense.owner === users.staff.name);
+      return expenses;
+    }
+
+    function visibleTimeEntries() {
+      if (activeRole === "pm") return timeEntries.filter((entry) => projectFor(entry.projectId)?.manager === users.pm.name);
+      if (activeRole === "staff") return timeEntries.filter((entry) => entry.owner === users.staff.name);
+      return timeEntries;
     }
 
     function statusClass(status) {
-      return status === "Fulfilled" ? "status-fulfilled" : status === "Quote" ? "status-quote" : status === "Cancelled" ? "status-cancelled" : "status-processing";
+      if (status === "Partially paid") return "status-partial";
+      return `status-${String(status).toLowerCase().replaceAll(" ", "-")}`;
     }
 
     function statusMarkup(status) {
       return `<span class="status ${statusClass(status)}">${escapeHtml(status)}</span>`;
     }
 
-    function startCampaignForOrder(order, customer) {
-      const campaign = {
-        id: `MC-${nextCampaignNumber++}`,
-        name: `Sales follow-up - ${customer.name}`,
-        channel: "Not configured",
-        status: "Active",
-        audience: 0,
-        leads: 0,
-        budget: 0,
-        sourceOrderId: order.id,
-        clientId: customer.id,
-        createdAt: order.date
-      };
-      marketingCampaigns.unshift(campaign);
-      return campaign;
+    function formatDate(date) {
+      return new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
     }
 
-    function projectStageClass(stage) {
-      return ({
-        Design: "status-design",
-        Installation: "status-installation",
-        "Client review": "status-review",
-        Support: "status-support",
-        Complete: "status-fulfilled"
-      })[stage] || "status-processing";
+    function formatDateTime(utcDateTime) {
+      const date = new Date(utcDateTime);
+      return Number.isNaN(date.getTime()) ? "Issue time unavailable" : date.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
     }
 
-    function dateLabel(date) {
-      return new Date(`${date}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    }
-
-    function filteredOrders() {
-      const query = searchInput.value.trim().toLowerCase();
-      return orders.filter((order) => {
-        const customer = customerFor(order);
-        return !query || [order.id, order.item, order.status, customer?.name].some((value) => value?.toLowerCase().includes(query));
+    function appendAudit(action, record) {
+      auditLog.unshift({
+        date: new Date().toISOString(),
+        user: users[activeRole].name,
+        action,
+        record
       });
-    }
-
-    function ordersTable(list, showAction = false) {
-      if (!list.length) return '<div class="empty-state">No matching orders. Try another search.</div>';
-      return `<div class="table-wrap"><table>
-        <thead><tr><th>Order</th><th>Customer</th><th>Order date</th><th>Amount</th><th>Status</th>${showAction ? "<th>Action</th>" : ""}</tr></thead>
-        <tbody>${list.map((order) => {
-          const customer = customerFor(order);
-          return `<tr>
-            <td><div class="cell-primary">${escapeHtml(order.id)}</div><div class="cell-muted">${escapeHtml(order.item)}</div></td>
-            <td class="cell-primary">${escapeHtml(customer?.name || "Unknown customer")}</td>
-            <td>${dateLabel(order.date)}</td>
-            <td class="cell-primary">${money(order.amount)}</td>
-            <td>${statusMarkup(order.status)}</td>
-            ${showAction ? `<td>${order.status === "Processing" ? `<button class="text-link" type="button" data-fulfill="${escapeHtml(order.id)}">Mark fulfilled</button>` : "—"}</td>` : ""}
-          </tr>`;
-        }).join("")}</tbody>
-      </table></div>`;
-    }
-
-    function projectsTable(list) {
-      if (!list.length) return '<div class="empty-state">No matching projects. Try another search.</div>';
-      return `<div class="table-wrap"><table>
-        <thead><tr><th>Project</th><th>Client</th><th>Solution</th><th>Phase</th><th>Target date</th><th>Est. value</th></tr></thead>
-        <tbody>${list.map((project) => {
-          const customer = customers.find((item) => item.id === project.customerId);
-          return `<tr>
-            <td><div class="cell-primary">${escapeHtml(project.id)}</div><div class="cell-muted">${escapeHtml(project.name)}</div></td>
-            <td class="cell-primary">${escapeHtml(customer?.name || "Unknown client")}</td>
-            <td>${escapeHtml(project.solution)}</td>
-            <td><span class="status ${projectStageClass(project.stage)}">${escapeHtml(project.stage)}</span></td>
-            <td>${dateLabel(project.targetDate)}</td>
-            <td class="cell-primary">${money(project.value)}</td>
-          </tr>`;
-        }).join("")}</tbody>
-      </table></div>`;
-    }
-
-    function dashboardView() {
-      const monthSales = orders.filter((order) => order.status !== "Cancelled").reduce((total, order) => total + order.amount, 0);
-      const processing = orders.filter((order) => order.status === "Processing").length;
-      const lowStock = products.filter((product) => product.stock <= product.reorderAt).length;
-      const activeProjects = projects.filter((project) => project.stage !== "Complete").length;
-      const chart = [
-        ["Jul", 46], ["Aug", 61], ["Sep", 53], ["Oct", 72], ["Nov", 65], ["Dec", 82]
-      ];
-      const watchList = products.filter((product) => product.stock <= product.reorderAt).slice(0, 4);
-      return `
-        <section class="stats-grid" aria-label="Noor Ala Noor business summary">
-          <article class="stat-card"><div class="stat-top"><span>Sample order value</span><span class="stat-icon" aria-hidden="true">د</span></div><div class="stat-value">${money(monthSales)}</div><div class="stat-foot"><span>Illustrative order records</span></div></article>
-          <article class="stat-card"><div class="stat-top"><span>Active projects</span><span class="stat-icon" aria-hidden="true">⌂</span></div><div class="stat-value">${activeProjects}</div><div class="stat-foot"><span>Across the sample pipeline</span></div></article>
-          <article class="stat-card"><div class="stat-top"><span>Client accounts</span><span class="stat-icon" aria-hidden="true">♧</span></div><div class="stat-value">${customers.length}</div><div class="stat-foot"><span>Illustrative client list</span></div></article>
-          <article class="stat-card"><div class="stat-top"><span>Products to replenish</span><span class="stat-icon" aria-hidden="true">▦</span></div><div class="stat-value">${lowStock}</div><div class="stat-foot"><span>At or below sample reorder level</span></div></article>
-        </section>
-        <section class="dashboard-grid">
-          <article class="panel">
-            <div class="panel-heading"><div><h2 class="panel-title">Project activity</h2><div class="panel-subtitle">Illustrative monthly pipeline</div></div><div class="chart-legend"><span class="legend-dot"></span>Activity</div></div>
-            <div class="chart" role="img" aria-label="Illustrative project activity from July to December">
-              ${chart.map(([month, height], index) => `<div class="chart-column"><span class="chart-value">${index === 5 ? money(monthSales) : ""}</span><div class="chart-bar-wrap"><div class="chart-bar ${index === 5 ? "current" : ""}" style="height:${height}%"></div></div><span class="chart-label">${month}</span></div>`).join("")}
-            </div>
-          </article>
-          <article class="panel">
-            <div class="panel-heading"><div><h2 class="panel-title">Products to review</h2><div class="panel-subtitle">At or below illustrative reorder levels</div></div><button class="text-link" type="button" data-go="inventory">View inventory</button></div>
-            <div class="stock-list">${watchList.length ? watchList.map((product) => `<div class="stock-item"><div><div class="stock-name">${escapeHtml(product.name)}</div><div class="stock-sku">${escapeHtml(product.sku)}</div></div><div class="stock-qty low">${product.stock} left<small>Reorder at ${product.reorderAt}</small></div></div>`).join("") : '<div class="empty-state">Stock levels look good.</div>'}</div>
-          </article>
-        </section>
-        <section class="table-panel">
-          <div class="table-toolbar"><h2 class="table-title">Project pipeline</h2><button class="text-link" type="button" data-go="projects">View all projects&nbsp; →</button></div>
-          ${projectsTable(projects.slice(0, 4))}
-        </section>
-        <div class="notice"><strong>Customer pilot draft:</strong> Noor Ala Noor’s public site describes lighting, building automation and related integrated solutions. Every client, project, product, quantity and value shown here is illustrative and must be replaced with approved business data.</div>`;
-    }
-
-    function projectsView() {
-      const query = searchInput.value.trim().toLowerCase();
-      const items = projects.filter((project) => {
-        const customer = customers.find((item) => item.id === project.customerId);
-        return !query || [project.id, project.name, project.solution, project.stage, customer?.name].some((value) => value?.toLowerCase().includes(query));
-      });
-      return `<section class="table-panel">
-        <div class="table-toolbar"><div><h2 class="table-title">Project pipeline</h2><div class="panel-subtitle">${projects.filter((project) => project.stage !== "Complete").length} active sample projects across design, installation and support.</div></div></div>
-        ${projectsTable(items)}
-      </section>
-      <div class="notice"><strong>Project workflow draft:</strong> Use the phases and target dates as placeholders until Noor Ala Noor confirms its own handoffs, approval stages and scheduling rules.</div>`;
-    }
-
-    function ordersView() {
-      return `<section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">All sales orders</h2><div class="panel-subtitle">Example product and system orders for project delivery.</div></div><button class="button button-small" type="button" data-new-order>＋ New order</button></div>${ordersTable(filteredOrders(), true)}</section>`;
-    }
-
-    function inventoryView() {
-      const query = searchInput.value.trim().toLowerCase();
-      const items = products.filter((product) => !query || [product.name, product.sku, product.category].some((value) => value.toLowerCase().includes(query)));
-      return `<section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">Lighting & systems catalog</h2><div class="panel-subtitle">${products.length} illustrative product lines across lighting, automation and integrated systems</div></div><span class="status status-processing">${products.filter((product) => product.stock <= product.reorderAt).length} need attention</span></div>
-        ${items.length ? `<div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Available</th><th>Reorder point</th><th>Unit price</th><th>Stock status</th></tr></thead><tbody>${items.map((product) => `<tr><td class="cell-primary">${escapeHtml(product.name)}</td><td>${escapeHtml(product.sku)}</td><td>${escapeHtml(product.category)}</td><td class="cell-primary">${product.stock} units</td><td>${product.reorderAt} units</td><td>${money(product.price)}</td><td>${product.stock <= product.reorderAt ? '<span class="status status-cancelled">Reorder</span>' : '<span class="status status-fulfilled">In stock</span>'}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty-state">No matching products.</div>'}
-        </section><div class="notice"><strong>Catalog note:</strong> Items, stock and JOD values are illustrative placeholders, not Noor Ala Noor’s confirmed catalog, supplier pricing or inventory.</div>`;
-    }
-
-    function customersView() {
-      const query = searchInput.value.trim().toLowerCase();
-      const items = customers.filter((customer) => !query || [customer.name, customer.contact, customer.email].some((value) => value.toLowerCase().includes(query)));
-      return `<section class="section-grid">${items.map((customer) => {
-        const projectCount = projects.filter((project) => project.customerId === customer.id).length;
-        return `<article class="customer-card"><div class="avatar" aria-hidden="true">${escapeHtml(customer.initials)}</div><div class="customer-detail"><div class="customer-company">${escapeHtml(customer.name)}</div><div class="customer-contact">${escapeHtml(customer.contact)} · ${escapeHtml(customer.email)}</div></div><div class="customer-orders"><strong>${projectCount}</strong><br>projects</div></article>`;
-      }).join("") || '<div class="empty-state">No matching clients.</div>'}</section><div class="notice"><strong>Client records:</strong> All organizations and contacts are fictional examples. Replace these with approved customer records.</div>`;
-    }
-
-    function marketingView() {
-      const query = searchInput.value.trim().toLowerCase();
-      const items = marketingCampaigns.filter((campaign) => {
-        const client = customers.find((customer) => customer.id === campaign.clientId);
-        return !query || [campaign.name, campaign.channel, campaign.status, campaign.sourceOrderId, client?.name].some((value) => value?.toLowerCase().includes(query));
-      });
-      const activeCampaigns = marketingCampaigns.filter((campaign) => campaign.status === "Active").length;
-      const audience = marketingCampaigns.reduce((total, campaign) => total + campaign.audience, 0);
-      const leads = marketingCampaigns.reduce((total, campaign) => total + campaign.leads, 0);
-      const spend = marketingCampaigns.reduce((total, campaign) => total + campaign.budget, 0);
-      return `<section class="stats-grid" aria-label="Marketing summary">
-        <article class="stat-card"><div class="stat-top"><span>Active campaigns</span><span class="stat-icon" aria-hidden="true">◈</span></div><div class="stat-value">${activeCampaigns}</div><div class="stat-foot"><span>Currently running</span></div></article>
-        <article class="stat-card"><div class="stat-top"><span>Audience reached</span><span class="stat-icon" aria-hidden="true">◎</span></div><div class="stat-value">${audience.toLocaleString("en-US")}</div><div class="stat-foot"><span>Across sample campaigns</span></div></article>
-        <article class="stat-card"><div class="stat-top"><span>Leads generated</span><span class="stat-icon" aria-hidden="true">↗</span></div><div class="stat-value">${leads.toLocaleString("en-US")}</div><div class="stat-foot"><span>Combined sample total</span></div></article>
-        <article class="stat-card"><div class="stat-top"><span>Campaign budget</span><span class="stat-icon" aria-hidden="true">د</span></div><div class="stat-value">${money(spend)}</div><div class="stat-foot"><span>Sample planned spend</span></div></article>
-      </section>
-      <section class="table-panel">
-        <div class="table-toolbar"><div><h2 class="table-title">Campaigns</h2><div class="panel-subtitle">A sample view of marketing activity by channel.</div></div></div>
-        ${items.length ? `<div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Source order</th><th>Client</th><th>Channel</th><th>Status</th><th>Audience</th><th>Leads</th><th>Budget</th></tr></thead><tbody>${items.map((campaign) => {
-          const client = customers.find((customer) => customer.id === campaign.clientId);
-          return `<tr><td class="cell-primary">${escapeHtml(campaign.name)}</td><td>${campaign.sourceOrderId ? escapeHtml(campaign.sourceOrderId) : "—"}</td><td>${client ? escapeHtml(client.name) : "—"}</td><td>${escapeHtml(campaign.channel)}</td><td><span class="status status-${escapeHtml(campaign.status.toLowerCase())}">${escapeHtml(campaign.status)}</span></td><td>${campaign.audience.toLocaleString("en-US")}</td><td>${campaign.leads}</td><td>${money(campaign.budget)}</td></tr>`;
-        }).join("")}</tbody></table></div>` : '<div class="empty-state">No matching campaigns. Try another search.</div>'}
-      </section>
-      <div class="notice"><strong>Campaign behavior:</strong> Saving a valid sales order creates an Active campaign record linked to that order and client. No outbound message is sent; all records reset when you refresh.</div>`;
-    }
-
-    function reportsView() {
-      const fulfilled = orders.filter((order) => order.status === "Fulfilled").length;
-      const processing = orders.filter((order) => order.status === "Processing").length;
-      const sales = orders.filter((order) => order.status !== "Cancelled").reduce((total, order) => total + order.amount, 0);
-      return `<section class="report-grid">
-        <article class="report-card"><div class="report-label">Order value in sample data</div><div class="report-value">${money(sales)}</div><div class="report-note">Across ${orders.length} sales orders</div></article>
-        <article class="report-card"><div class="report-label">Fulfilled orders</div><div class="report-value">${fulfilled}</div><div class="report-note">Completed in this sample</div></article>
-        <article class="report-card"><div class="report-label">Awaiting fulfillment</div><div class="report-value">${processing}</div><div class="report-note">${products.filter((product) => product.stock <= product.reorderAt).length} products at reorder point</div></article>
-      </section>
-      <section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">Order activity</h2><div class="panel-subtitle">Use this summary to discuss the reports your business needs.</div></div></div>${ordersTable(orders.slice(0, 5))}</section>
-      <div class="notice"><strong>Reporting is illustrative:</strong> Figures use the sample orders in this browser session and are not accounting records. Future reports can be based on your business's own definitions and data.</div>`;
-    }
-
-    function render() {
-      const meta = viewMeta[activeView];
-      document.getElementById("breadcrumb-current").textContent = meta.nav;
-      document.getElementById("page-title").textContent = meta.title;
-      document.getElementById("page-description").textContent = meta.description;
-      document.getElementById("new-order-button").hidden = !["dashboard", "orders"].includes(activeView);
-      document.getElementById("open-order-badge").textContent = orders.filter((order) => order.status === "Processing").length;
-      document.getElementById("active-project-badge").textContent = projects.filter((project) => project.stage !== "Complete").length;
-      document.querySelectorAll(".nav-link").forEach((link) => {
-        const selected = link.dataset.view === activeView;
-        link.classList.toggle("active", selected);
-        if (selected) link.setAttribute("aria-current", "page");
-        else link.removeAttribute("aria-current");
-      });
-      const views = { dashboard: dashboardView, projects: projectsView, orders: ordersView, inventory: inventoryView, customers: customersView, marketing: marketingView, reports: reportsView };
-      viewContainer.innerHTML = views[activeView]();
     }
 
     function showToast(message) {
@@ -667,91 +402,504 @@
       toast.textContent = message;
       toast.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
     }
 
-    function openOrderDialog() {
-      const customerSelect = document.getElementById("order-customer");
-      const productSelect = document.getElementById("order-product");
-      customerSelect.innerHTML = customers.map((customer) => `<option value="${escapeHtml(customer.id)}">${escapeHtml(customer.name)}</option>`).join("");
-      productSelect.innerHTML = products.map((product) => `<option value="${escapeHtml(product.id)}" ${product.stock < 1 ? "disabled" : ""}>${escapeHtml(product.name)} — ${money(product.price)}</option>`).join("");
-      quantityInput.value = "1";
-      document.getElementById("form-error").textContent = "";
-      updateOrderPreview();
-      dialog.showModal();
+    function canAccess(view) {
+      return allowedViews[view].includes(activeRole);
     }
 
-    function updateOrderPreview() {
-      const product = products.find((item) => item.id === document.getElementById("order-product").value);
-      const quantity = Math.max(0, Number(quantityInput.value) || 0);
-      document.getElementById("available-stock").value = product ? `${product.stock} units` : "—";
-      document.getElementById("order-total").textContent = money(product ? product.price * quantity : 0);
-      quantityInput.max = product ? String(product.stock) : "1";
-      document.getElementById("form-error").textContent = product && quantity > product.stock ? `Only ${product.stock} units are currently available.` : "";
+    function roleBanner() {
+      return `<div class="role-banner"><strong>Illustrative ${escapeHtml(users[activeRole].label)} view.</strong> Role switching and hidden/disabled screens are presentation-only; this static demo has no login or server-side authorization.</div>`;
     }
+
+    function table(headers, rows, emptyMessage) {
+      if (!rows.length) return `<div class="empty-state">${escapeHtml(emptyMessage)}</div>`;
+      return `<div class="table-wrap"><table><thead><tr>${headers.map((header) => `<th>${header}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+    }
+
+    function invoiceTotals(invoice) {
+      const netMilli = invoice.lines.reduce((sum, line) => sum + line.quantity * line.unitPriceMilli, 0);
+      const taxMilli = invoice.lines.reduce((sum, line) => sum + Math.round(line.quantity * line.unitPriceMilli * line.taxRate / 100), 0);
+      return { netMilli, taxMilli, grossMilli: netMilli + taxMilli, balanceMilli: netMilli + taxMilli - invoice.paidMilli };
+    }
+
+    function invoiceStatus(invoice) {
+      const totals = invoiceTotals(invoice);
+      if (invoice.status === "Draft") return "Draft";
+      if (totals.balanceMilli <= 0) return "Paid";
+      return invoice.paidMilli > 0 ? "Partially paid" : "Issued";
+    }
+
+    function dashboardView() {
+      const viewableProjects = visibleProjects();
+      const projectIds = new Set(viewableProjects.map((project) => project.id));
+      const isStaff = activeRole === "staff";
+      const filteredInvoices = activeRole === "pm" ? invoices.filter((invoice) => projectIds.has(invoice.projectId)) : invoices;
+      const receivableMilli = filteredInvoices.reduce((sum, invoice) => sum + invoiceTotals(invoice).balanceMilli, 0);
+      const pendingCount = activeRole === "staff"
+        ? timeEntries.filter((entry) => entry.owner === users.staff.name && entry.status === "Pending").length + expenses.filter((expense) => expense.owner === users.staff.name && expense.status === "Pending").length
+        : timeEntries.filter((entry) => entry.status === "Pending" && projectIds.has(entry.projectId)).length + expenses.filter((expense) => expense.status === "Pending" && projectIds.has(expense.projectId)).length;
+      const feeMilli = viewableProjects.reduce((sum, project) => sum + project.feeMilli, 0);
+      const activeCount = viewableProjects.filter((project) => project.status === "Active").length;
+      const stats = isStaff
+        ? [["Assigned projects", String(viewableProjects.length), "Your demo assignments"], ["Active projects", String(activeCount), "Open engagements"], ["My pending items", String(pendingCount), "Time and expenses"], ["My approved hours", String(visibleTimeEntries().filter((entry) => entry.status === "Approved").reduce((sum, entry) => sum + entry.hours, 0)), "Approved time only"]]
+        : [["Contracted fees", money(feeMilli), "Fixed-fee project value"], ["Active projects", String(activeCount), "Across visible assignments"], ["Open receivables", money(receivableMilli), activeRole === "pm" ? "Your demo projects" : "All demo invoices"], ["Pending approvals", String(pendingCount), activeRole === "pm" ? "Your projects only" : "Illustrative queue"]];
+      const statHtml = stats.map(([label, value, note]) => `<article class="stat-card"><div class="stat-top"><span>${escapeHtml(label)}</span><span class="stat-icon" aria-hidden="true">◈</span></div><div class="stat-value">${escapeHtml(value)}</div><div class="stat-foot">${escapeHtml(note)}</div></article>`).join("");
+      const rows = viewableProjects.slice(0, 5).map((project) => {
+        const client = clientFor(project);
+        const fee = activeRole === "staff" ? "" : `<td class="cell-primary">${money(project.feeMilli)}</td>`;
+        return `<tr><td><div class="cell-primary">${escapeHtml(project.name)}</div><div class="cell-muted">${escapeHtml(project.id)}</div></td><td>${escapeHtml(client?.name || "Client")}</td><td>${escapeHtml(project.manager)}</td>${fee}<td>${statusMarkup(project.status)}</td></tr>`;
+      });
+      const headers = activeRole === "staff" ? ["Project", "Client", "Project manager", "Status"] : ["Project", "Client", "Project manager", "Agreed fee", "Status"];
+      const approvals = activeRole === "pm"
+        ? `<article class="panel"><div class="panel-heading"><div><h2 class="panel-title">Approval queue</h2><div class="panel-subtitle">Expenses and time for your projects</div></div></div><p class="panel-subtitle">${pendingCount ? `${pendingCount} item(s) need review in Expenses or Time & profitability.` : "No pending items for your projects."}</p><button class="text-link" type="button" data-go="expenses">Review expenses →</button><br><button class="text-link" type="button" data-go="time">Review time →</button></article>`
+        : `<article class="panel"><div class="panel-heading"><div><h2 class="panel-title">Fixed-fee billing control</h2><div class="panel-subtitle">Milestones—not staff hours—trigger invoice eligibility.</div></div></div><p class="panel-subtitle">Completed milestones and approved billable expenses can be selected in Billing. Time informs profitability only.</p><button class="text-link" type="button" data-go="${activeRole === "staff" ? "time" : "billing"}">${activeRole === "staff" ? "Log time →" : "Open Billing →"}</button></article>`;
+      return `${roleBanner()}
+        <section class="stats-grid" aria-label="ERP summary">${statHtml}</section>
+        <section class="dashboard-grid">
+          <article class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">Project portfolio</h2><div class="panel-subtitle">Illustrative fixed-fee engagements</div></div><button class="text-link" type="button" data-go="projects">View projects →</button></div>${table(headers, rows, "No project assignments in this demo view.")}</article>
+          ${approvals}
+        </section>
+        <div class="notice"><strong>Scope reminder:</strong> JOD only in v1; all figures and tax percentages here are examples. Inventory, general ledger, payroll and JoFotara submission are outside this ERP v1 scope.</div>`;
+    }
+
+    function projectsView() {
+      const rows = visibleProjects().map((project) => {
+        const client = clientFor(project);
+        const milestoneTotal = project.milestones.reduce((sum, milestone) => sum + milestone.amountMilli, 0);
+        const feeCell = activeRole === "staff" ? "" : `<td class="cell-primary">${money(project.feeMilli)}</td>`;
+        const clientDetails = activeRole === "staff" ? "" : `<div class="cell-muted">${escapeHtml(client?.contact || "")} · ${escapeHtml(client?.email || "")}</div>`;
+        const milestoneCell = activeRole === "staff"
+          ? `<td>${project.milestones.length} milestones</td>`
+          : `<td>${money(milestoneTotal)} / ${money(project.feeMilli)}${milestoneTotal !== project.feeMilli ? '<div class="cell-muted">Does not match project fee</div>' : '<div class="cell-muted">Milestones reconcile to fee</div>'}</td>`;
+        return `<tr><td><div class="cell-primary">${escapeHtml(project.name)}</div><div class="cell-muted">${escapeHtml(project.id)}</div></td><td>${escapeHtml(client?.name || "")}${clientDetails}</td><td>${escapeHtml(project.manager)}</td><td>${escapeHtml(project.team.join(", "))}</td><td>${formatDate(project.startDate)} – ${formatDate(project.endDate)}</td>${feeCell}${milestoneCell}<td>${statusMarkup(project.status)}</td></tr>`;
+      });
+      const headers = activeRole === "staff" ? ["Project", "Client", "Project manager", "Team", "Dates", "Milestones", "Status"] : ["Project", "Client / contact", "Project manager", "Assigned team", "Dates", "Fixed fee", "Milestone total / fee", "Status"];
+      const milestones = visibleProjects().map((project) => `<article class="info-card"><h2>${escapeHtml(project.id)} · ${escapeHtml(project.name)}</h2><ul>${project.milestones.map((milestone) => {
+        const canComplete = activeRole === "pm" && project.manager === users.pm.name && milestone.status === "In progress";
+        const amount = activeRole === "staff" ? "" : ` · ${money(milestone.amountMilli)}`;
+        return `<li><strong>${escapeHtml(milestone.name)}</strong>${amount} · due ${formatDate(milestone.due)} · ${statusMarkup(milestone.status)}${canComplete ? ` <button class="button button-secondary button-small" type="button" data-milestone-complete="${escapeHtml(milestone.id)}">Mark complete</button>` : ""}</li>`;
+      }).join("")}</ul></article>`).join("");
+      return `${roleBanner()}<section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">Client and project register</h2><div class="panel-subtitle">Fixed fee, assigned delivery team, and milestone amounts</div></div></div>${table(headers, rows, "No matching projects.")}</section>
+        <section class="section-grid" style="margin-top:14px">${milestones}</section>
+        <div class="notice"><strong>Project setup acceptance:</strong> each project has a client, fee, JOD currency, dates/status, owner, assigned team, and milestone schedule. Example records are fictional and the milestone/fee comparison is illustrative.</div>`;
+    }
+
+    function expensesView() {
+      const rows = visibleExpenses().map((expense) => {
+        const project = projectFor(expense.projectId);
+        const canReview = activeRole === "pm" && project?.manager === users.pm.name && expense.status === "Pending";
+        const canEdit = activeRole === "staff" && expense.owner === users.staff.name && ["Pending", "Rejected"].includes(expense.status);
+        const actions = canReview
+          ? `<td><div class="row-actions"><button class="button button-small" type="button" data-expense-approve="${escapeHtml(expense.id)}">Approve</button><button class="button button-danger button-small" type="button" data-expense-reject="${escapeHtml(expense.id)}">Reject</button></div></td>`
+          : canEdit ? `<td><button class="button button-secondary button-small" type="button" data-expense-edit="${escapeHtml(expense.id)}">${expense.status === "Rejected" ? "Correct & resubmit" : "Edit"}</button></td>` : "";
+        const reason = expense.rejectionReason ? `<div class="cell-muted">Returned: ${escapeHtml(expense.rejectionReason)}</div>` : "";
+        return `<tr><td class="cell-primary">${escapeHtml(expense.id)}<div class="cell-muted">${escapeHtml(expense.description)}</div>${reason}</td><td>${escapeHtml(project?.name || "")}</td><td>${escapeHtml(expense.owner)}</td><td>${formatDate(expense.date)}</td><td>${escapeHtml(expense.category)}</td><td class="cell-primary">${money(expense.amountMilli)}</td><td>${expense.billable ? "Billable" : "Non-billable"}</td><td>${escapeHtml(expense.receipt)}</td><td>${statusMarkup(expense.status)}</td>${actions}</tr>`;
+      });
+      const headers = ["Expense", "Project", "Submitted by", "Date", "Category", "Amount", "Type", "Receipt", "Status", ...(activeRole === "pm" ? ["Review"] : activeRole === "staff" ? ["Action"] : [])];
+      const form = activeRole === "staff" ? `<section class="table-panel" style="margin-top:14px"><div class="table-toolbar"><div><h2 class="table-title">Submit an expense</h2><div class="panel-subtitle">Attach receipt; Project Manager approval required.</div></div></div><form class="form-grid" data-form="expense">
+        <div class="field"><label for="expense-project">Assigned project</label><select id="expense-project" name="projectId" required>${visibleProjects().filter((project) => project.status === "Active").map((project) => `<option value="${escapeHtml(project.id)}">${escapeHtml(project.name)}</option>`).join("")}</select></div>
+        <div class="field"><label for="expense-date">Expense date</label><input id="expense-date" name="date" type="date" required></div>
+        <div class="field"><label for="expense-description">Description</label><input id="expense-description" name="description" required></div>
+        <div class="field"><label for="expense-category">Category</label><select id="expense-category" name="category"><option>Travel</option><option>Materials</option><option>Accommodation</option><option>Other</option></select></div>
+        <div class="field"><label for="expense-amount">Amount (JOD, up to 3 decimals)</label><input id="expense-amount" name="amount" type="number" min="0.001" step="0.001" required></div>
+        <div class="field"><label for="expense-receipt">Receipt attachment</label><input id="expense-receipt" name="receipt" type="file" accept=".pdf,.png,.jpg,.jpeg" required></div>
+        <label class="field check"><input name="billable" type="checkbox"><span>Billable to client</span></label>
+        <div class="form-footer"><span class="form-hint">Demo only: uploaded files are not retained.</span><button class="button" type="submit">Submit for approval</button></div>
+      </form></section>` : "";
+      return `${roleBanner()}<section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">Project expenses</h2><div class="panel-subtitle">Approved billable items become available to Finance; non-billable costs inform profitability.</div></div></div>${table(headers, rows, "No expenses in this demo view.")}</section>${form}
+        <div class="notice"><strong>Control:</strong> the Project Manager approves or rejects expenses on their own projects. A rejected item requires a reason. Finance and Staff cannot approve expense submissions in this v1 role model.</div>`;
+    }
+
+    function billingView() {
+      const invoiceRows = invoices.map((invoice) => {
+        const project = projectFor(invoice.projectId);
+        const client = project && clientFor(project);
+        const totals = invoiceTotals(invoice);
+        const status = invoiceStatus(invoice);
+        const lineSummary = invoice.lines.map((line) => `${escapeHtml(line.description)} (${line.quantity} × ${money(line.unitPriceMilli)}, ${line.taxRate}% tax)`).join("<br>");
+        const buyerDetails = `${escapeHtml(client?.name || "")}<div class="cell-muted">${escapeHtml(client?.billingAddress || "")} · ${escapeHtml(client?.taxNumber || "")}</div><div class="cell-muted">${escapeHtml(client?.contact || "")} · ${escapeHtml(client?.email || "")}</div>`;
+        const lastPayment = invoice.payments?.[invoice.payments.length - 1];
+        const paidDetails = lastPayment ? `${money(invoice.paidMilli)}<div class="cell-muted">Last payment: ${formatDate(lastPayment.date)} · ${escapeHtml(lastPayment.method)}</div>` : money(invoice.paidMilli);
+        const actions = activeRole === "finance" ? `<td><div class="row-actions">${invoice.status === "Draft" ? `<button class="button button-small" type="button" data-invoice-issue="${escapeHtml(invoice.draftKey)}">Issue invoice</button>` : totals.balanceMilli > 0 ? `<button class="button button-secondary button-small" type="button" data-invoice-payment="${escapeHtml(invoice.number)}">Record payment</button>` : "—"}</div></td>` : "";
+        return `<tr><td class="cell-primary">${escapeHtml(invoice.number || "Draft — number assigned on issue")}<div class="cell-muted">${formatDateTime(invoice.issueTime)} local</div></td><td>${escapeHtml(project?.name || "")}</td><td>${buyerDetails}</td><td>${lineSummary}</td><td>${money(totals.netMilli)}</td><td>${money(totals.taxMilli)}</td><td class="cell-primary">${money(totals.grossMilli)}</td><td>${paidDetails}</td><td class="cell-primary">${money(totals.balanceMilli)}</td><td>${statusMarkup(status)}</td>${actions}</tr>`;
+      });
+      const receivableMilli = invoices.reduce((sum, invoice) => sum + invoiceTotals(invoice).balanceMilli, 0);
+      const eligibleMilestones = projects.flatMap((project) => project.milestones.filter((milestone) => milestone.status === "Completed" && !invoices.some((invoice) => invoice.lines.some((line) => line.id === milestone.id))));
+      const eligibleExpenses = expenses.filter((expense) => expense.status === "Approved" && expense.billable && !invoices.some((invoice) => invoice.lines.some((line) => line.id === expense.id)));
+      const canDraft = activeRole === "finance" && (eligibleMilestones.length > 0 || eligibleExpenses.length > 0);
+      return `${roleBanner()}
+        <section class="stats-grid" aria-label="Billing summary">
+          <article class="stat-card"><div class="stat-top"><span>Invoices</span><span class="stat-icon">▤</span></div><div class="stat-value">${invoices.length}</div><div class="stat-foot">Drafts and issued</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Receivables</span><span class="stat-icon">J</span></div><div class="stat-value">${money(receivableMilli)}</div><div class="stat-foot">Outstanding balance</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Eligible milestones</span><span class="stat-icon">✓</span></div><div class="stat-value">${eligibleMilestones.length}</div><div class="stat-foot">Completed, not yet invoiced</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Eligible expenses</span><span class="stat-icon">↗</span></div><div class="stat-value">${eligibleExpenses.length}</div><div class="stat-foot">Approved and billable</div></article>
+        </section>
+        <section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">Invoices</h2><div class="panel-subtitle">Three-decimal JOD, per-line tax, partial payments and immutable issued invoices.</div></div>${activeRole === "finance" ? `<button class="button" type="button" data-invoice-draft ${canDraft ? "" : "disabled"}>＋ Create draft</button>` : ""}</div>
+        ${table(["Invoice · issue date/time", "Project", "Buyer / billing details", "Lines · quantity · unit · tax rate", "Net", "Tax", "Gross", "Paid / last receipt", "Outstanding", "Status", ...(activeRole === "finance" ? ["Action"] : [])], invoiceRows, "No invoices in this demo.")}</section>
+        <div class="notice"><strong>Jordan invoice content:</strong> requirements call for seller identity, buyer tax details, exact issue time, quantity/unit price/tax rate, JOD to three decimals, and nullable future e-invoicing fields. Sample seller/buyer details and the 16% tax rate are placeholders that require accountant/company confirmation. JoFotara submission remains on the existing compliant path; this demo does not submit invoices.</div>`;
+    }
+
+    function payablesView() {
+      const rows = vendorBills.map((bill) => {
+        const project = projectFor(bill.projectId);
+        const outstanding = bill.amountMilli - bill.paidMilli;
+        const status = outstanding <= 0 ? "Paid" : bill.paidMilli > 0 ? "Partially paid" : "Open";
+        const action = activeRole === "finance" && outstanding > 0 ? `<td><button class="button button-secondary button-small" type="button" data-bill-payment="${escapeHtml(bill.id)}">Record payment</button></td>` : activeRole === "finance" ? "<td>—</td>" : "";
+        const lastPayment = bill.payments?.[bill.payments.length - 1];
+        const paidDetails = lastPayment ? `${money(bill.paidMilli)}<div class="cell-muted">Last payment: ${formatDate(lastPayment.date)} · ${escapeHtml(lastPayment.method)}</div>` : money(bill.paidMilli);
+        return `<tr><td class="cell-primary">${escapeHtml(bill.id)}<div class="cell-muted">${formatDate(bill.date)}</div></td><td>${escapeHtml(bill.vendor)}</td><td>${escapeHtml(project?.name || "Unlinked")}</td><td>${formatDate(bill.due)}</td><td>${money(bill.amountMilli)}</td><td>${paidDetails}</td><td class="cell-primary">${money(outstanding)}</td><td>${statusMarkup(status)}</td>${action}</tr>`;
+      });
+      return `${roleBanner()}<section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">Vendor bills & payments</h2><div class="panel-subtitle">Project-linked bills are included as project costs; payment clears the outstanding balance.</div></div></div>
+        ${table(["Bill", "Vendor", "Project", "Due date", "Amount", "Paid", "Outstanding", "Status", ...(activeRole === "finance" ? ["Action"] : [])], rows, "No vendor bills in this demo.")}</section>
+        <div class="notice"><strong>Transactional payables only:</strong> vendor bills, payments and outstanding balances are in scope. General ledger, chart of accounts, trial balance and statutory financial statements are not part of v1.</div>`;
+    }
+
+    function timeView() {
+      const entries = visibleTimeEntries();
+      const rows = entries.map((entry) => {
+        const project = projectFor(entry.projectId);
+        const canReview = activeRole === "pm" && project?.manager === users.pm.name && entry.status === "Pending" && entry.owner !== users.pm.name;
+        const canEdit = activeRole === "staff" && entry.owner === users.staff.name && ["Pending", "Rejected"].includes(entry.status);
+        const action = canReview
+          ? `<td><div class="row-actions"><button class="button button-small" type="button" data-time-approve="${escapeHtml(entry.id)}">Approve</button><button class="button button-danger button-small" type="button" data-time-reject="${escapeHtml(entry.id)}">Reject</button></div></td>`
+          : canEdit ? `<td><button class="button button-secondary button-small" type="button" data-time-edit="${escapeHtml(entry.id)}">${entry.status === "Rejected" ? "Correct & resubmit" : "Edit"}</button></td>` : "";
+        const cost = activeRole === "staff" ? "" : `<td>${entry.status === "Approved" ? money(Math.round(entry.hours * internalCostRateMilli)) : "Pending approval"}</td>`;
+        const reason = entry.rejectionReason ? `<div class="cell-muted">Returned: ${escapeHtml(entry.rejectionReason)}</div>` : "";
+        return `<tr><td class="cell-primary">${escapeHtml(entry.id)}<div class="cell-muted">${escapeHtml(entry.description)}</div>${reason}</td><td>${escapeHtml(project?.name || "")}</td><td>${escapeHtml(entry.owner)}</td><td>${formatDate(entry.date)}</td><td>${entry.hours.toFixed(2).replace(/\.?0+$/, "")}</td><td>${statusMarkup(entry.status)}</td>${cost}${action}</tr>`;
+      });
+      const headers = ["Entry", "Project", "Staff member", "Date", "Hours", "Status", ...(activeRole === "staff" ? ["Action"] : ["Approved-hour cost"]), ...(activeRole === "pm" ? ["Review"] : [])];
+      const assigned = visibleProjects().filter((project) => project.status === "Active");
+      const form = activeRole === "staff" ? `<section class="table-panel" style="margin-top:14px"><div class="table-toolbar"><div><h2 class="table-title">Log project time</h2><div class="panel-subtitle">Entries lock after Project Manager approval.</div></div></div><form class="form-grid" data-form="time">
+        <div class="field"><label for="time-date">Work date</label><input id="time-date" name="date" type="date" required></div>
+        <div class="field"><label for="time-project">Assigned, open project</label><select id="time-project" name="projectId" required>${assigned.map((project) => `<option value="${escapeHtml(project.id)}">${escapeHtml(project.name)}</option>`).join("")}</select></div>
+        <div class="field"><label for="time-hours">Hours</label><input id="time-hours" name="hours" type="number" min="0.01" max="24" step="0.01" required></div>
+        <div class="field"><label for="time-description">Description</label><input id="time-description" name="description" required></div>
+        <div class="form-footer"><span class="form-hint">No more than 24 hours per person per day.</span><button class="button" type="submit">Submit time</button></div>
+      </form></section>` : "";
+      const profitCards = activeRole === "staff" ? "" : `<section class="section-grid" style="margin-top:14px">${visibleProjects().filter((project) => project.status !== "Closed").map((project) => {
+        const approvedHours = timeEntries.filter((entry) => entry.projectId === project.id && entry.status === "Approved").reduce((sum, entry) => sum + entry.hours, 0);
+        const laborCost = Math.round(approvedHours * internalCostRateMilli);
+        const nonBillable = expenses.filter((expense) => expense.projectId === project.id && expense.status === "Approved" && !expense.billable).reduce((sum, expense) => sum + expense.amountMilli, 0);
+        const vendorCost = vendorBills.filter((bill) => bill.projectId === project.id).reduce((sum, bill) => sum + bill.amountMilli, 0);
+        const costs = laborCost + nonBillable + vendorCost;
+        const margin = project.feeMilli - costs;
+        const marginPercent = project.feeMilli ? (margin / project.feeMilli * 100).toFixed(1) : "0.0";
+        return `<article class="info-card"><h2>${escapeHtml(project.name)}</h2><ul><li>Agreed fee: <strong>${money(project.feeMilli)}</strong></li><li>Invoiced to date (net): <strong>${money(invoices.filter((invoice) => invoice.projectId === project.id && invoice.status !== "Draft").reduce((sum, invoice) => sum + invoiceTotals(invoice).netMilli, 0))}</strong></li><li>Approved hours: ${approvedHours} · labor cost ${money(laborCost)}</li><li>Non-billable expenses: ${money(nonBillable)}</li><li>Project-linked vendor bills: ${money(vendorCost)}</li><li>Estimated margin: <strong>${money(margin)} (${marginPercent}%)</strong></li></ul></article>`;
+      }).join("")}</section>`;
+      return `${roleBanner()}<section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">Timesheets</h2><div class="panel-subtitle">Submitted effort requires Project Manager review; Finance cannot approve time.</div></div></div>${table(headers, rows, "No time entries in this demo view.")}</section>${form}${profitCards}
+        <div class="notice"><strong>Fixed-fee rule:</strong> approved hours are costed using a demo internal rate to estimate project profitability. Hours do not create invoice lines. A Project Manager cannot approve their own time.</div>`;
+    }
+
+    function accessView() {
+      const accounts = userAccounts.map((account) => {
+        const action = activeRole === "admin" && account.status === "Active" && account.name !== users.admin.name
+          ? `<td><button class="button button-danger button-small" type="button" data-account-deactivate="${escapeHtml(account.id)}">Deactivate</button></td>`
+          : activeRole === "admin" ? "<td>—</td>" : "";
+        return `<tr><td class="cell-primary">${escapeHtml(account.name)}<div class="cell-muted">${escapeHtml(account.id)}</div></td><td>${escapeHtml(account.email)}</td><td>${escapeHtml(account.role)}</td><td>${statusMarkup(account.status)}</td>${action}</tr>`;
+      });
+      const roleCards = [
+        ["Administrator", "Manage users and roles, system configuration, see all records, read the audit log."],
+        ["Finance", "Create and issue invoices, record received/made payments, enter vendor bills, see financial data; cannot approve timesheets or change user roles."],
+        ["Project Manager", "Manage own projects, milestones and teams; approve project time and expenses; see profitability only for owned projects."],
+        ["Staff", "Log own time, submit own expenses and see assigned projects; no financial data or other users' entries."]
+      ];
+      const roleHtml = roleCards.map(([title, detail]) => `<article class="info-card"><h2>${title}</h2><p>${detail}</p></article>`).join("");
+      const auditRows = auditLog.slice(0, 12).map((event) => `<tr><td>${escapeHtml(event.date)}</td><td>${escapeHtml(event.user)}</td><td class="cell-primary">${escapeHtml(event.action)}</td><td>${escapeHtml(event.record)}</td></tr>`);
+      return `${roleBanner()}<section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">User accounts</h2><div class="panel-subtitle">Role assignment and deactivation illustration; deactivated users retain attributed history.</div></div></div>
+        ${table(["User", "Email", "Role", "Account status", ...(activeRole === "admin" ? ["Action"] : [])], accounts, "No user accounts.")}</section>
+        <section class="section-grid" style="margin-top:14px">${roleHtml}</section>
+        <section class="section-grid" style="margin-top:14px">
+          <article class="info-card"><h2>System configuration to confirm</h2><ul><li>Seller legal name, address, activity number and tax registration.</li><li>Buyer tax detail requirements and line-level sales tax categories/rates with the accountant.</li><li>Audit-log retention; proposed RPO 24 hours / RTO 8 hours.</li><li>Existing JoFotara submission path must remain active through ERP rollout.</li></ul></article>
+          <article class="info-card"><h2>V1 control design</h2><ul><li>Server-side role enforcement, secure sessions, password hashing and audit append-only behavior are production requirements—not implemented by this static page.</li><li>Financial records should be retained/soft-deleted; issued invoices corrected by credit note, never edited.</li><li>Executive read-only role, multi-currency UI, inventory, GL, payroll and CRM pipeline are excluded from v1.</li></ul></article>
+          <article class="info-card"><h2>Delivery &amp; quality targets</h2><ul><li>Plan legacy-system and spreadsheet migration with a reconciled parallel run.</li><li>Design for about 80 users, paginated lists and the under-two-second list-screen target.</li><li>Verify keyboard access, labelled controls, text errors and WCAG 2.1 AA contrast.</li><li>Test daily backups and restore; confirm RPO/RTO with the company.</li></ul></article>
+        </section>
+        <section class="table-panel" style="margin-top:14px"><div class="table-toolbar"><div><h2 class="table-title">Illustrative audit log</h2><div class="panel-subtitle">Demo events only; this list is not persistent or tamper-resistant.</div></div></div>
+        ${table(["Timestamp", "User", "Action", "Record type"], auditRows, "No audit events.")}</section>
+        <div class="notice"><strong>Standards note:</strong> the requirements use ISO/IEC 25010, OWASP, NIST and WCAG as design references. This concept is not a compliance certification or security review.</div>`;
+    }
+
+    function render() {
+      const meta = viewMeta[activeView];
+      document.getElementById("breadcrumb-current").textContent = meta.nav;
+      document.getElementById("page-title").textContent = meta.title;
+      document.getElementById("page-description").textContent = meta.description;
+      const currentUser = users[activeRole];
+      document.getElementById("profile-avatar").textContent = currentUser.initials;
+      document.getElementById("profile-name").textContent = currentUser.name;
+      document.getElementById("profile-role").textContent = `${currentUser.label} · demo view`;
+      document.getElementById("project-badge").textContent = visibleProjects().length;
+      document.getElementById("expense-badge").textContent = visibleExpenses().filter((expense) => expense.status === "Pending").length;
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        const selected = link.dataset.view === activeView;
+        const permitted = canAccess(link.dataset.view);
+        link.disabled = !permitted;
+        link.classList.toggle("active", selected);
+        if (selected) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      const views = { dashboard: dashboardView, projects: projectsView, expenses: expensesView, billing: billingView, payables: payablesView, time: timeView, access: accessView };
+      viewContainer.innerHTML = views[activeView]();
+    }
+
+    function createInvoiceDraft() {
+      const eligibleMilestones = projects.flatMap((project) => project.milestones
+        .filter((milestone) => milestone.status === "Completed" && !invoices.some((invoice) => invoice.lines.some((line) => line.id === milestone.id)))
+        .map((milestone) => ({ project, milestone })));
+      const firstEligibleProject = eligibleMilestones[0]?.project || projectFor(expenses.find((expense) => expense.status === "Approved" && expense.billable && !invoices.some((invoice) => invoice.lines.some((line) => line.id === expense.id)))?.projectId);
+      if (!firstEligibleProject) {
+        showToast("No completed milestone or approved billable expense is eligible.");
+        return;
+      }
+      const lines = eligibleMilestones.filter((item) => item.project.id === firstEligibleProject.id).map(({ milestone }) => ({
+        id: milestone.id, description: `${milestone.name} milestone`, quantity: 1, unitPriceMilli: milestone.amountMilli, taxRate: demoTaxRate, currency: "JOD"
+      }));
+      expenses.filter((expense) => expense.projectId === firstEligibleProject.id && expense.status === "Approved" && expense.billable && !invoices.some((invoice) => invoice.lines.some((line) => line.id === expense.id)))
+        .forEach((expense) => lines.push({ id: expense.id, description: `Approved billable expense: ${expense.description}`, quantity: 1, unitPriceMilli: expense.amountMilli, taxRate: demoTaxRate, currency: "JOD" }));
+      invoices.push({ number: "", draftKey: `DRAFT-${nextDraftKey++}`, projectId: firstEligibleProject.id, currency: "JOD", issueTime: new Date().toISOString(), externalUuid: null, qrCode: null, submissionStatus: null, submittedAt: null, lines, paidMilli: 0, payments: [], status: "Draft" });
+      appendAudit("Created invoice draft from completed milestone / approved expense", "Invoice");
+      render();
+      showToast("Draft created. Review line-level quantities and tax before issuing.");
+    }
+
+    function promptPayment(label, outstandingMilli) {
+      const rawAmount = window.prompt(`${label}\nOutstanding: ${money(outstandingMilli)}\nEnter payment amount in JOD (up to 3 decimals):`);
+      if (rawAmount === null) return null;
+      const amountMilli = parseMilli(rawAmount);
+      if (amountMilli === null || amountMilli <= 0) {
+        showToast("Enter a positive amount with no more than three decimal places.");
+        return null;
+      }
+      if (amountMilli > outstandingMilli) {
+        showToast("Payment exceeds the outstanding balance; overpayment was refused.");
+        return null;
+      }
+      return amountMilli;
+    }
+
+    document.getElementById("role-select").addEventListener("change", (event) => {
+      activeRole = event.target.value;
+      if (!canAccess(activeView)) activeView = "dashboard";
+      render();
+    });
 
     document.querySelectorAll(".nav-link").forEach((link) => link.addEventListener("click", () => {
+      if (!canAccess(link.dataset.view)) {
+        showToast("This demo role cannot open that view.");
+        return;
+      }
       activeView = link.dataset.view;
-      searchInput.value = "";
       render();
     }));
 
-    document.getElementById("new-order-button").addEventListener("click", openOrderDialog);
-    document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
-    document.getElementById("cancel-order").addEventListener("click", () => dialog.close());
-    document.getElementById("order-product").addEventListener("change", updateOrderPreview);
-    quantityInput.addEventListener("input", updateOrderPreview);
-    searchInput.addEventListener("input", render);
-
-    document.getElementById("order-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const customer = customers.find((item) => item.id === document.getElementById("order-customer").value);
-      const product = products.find((item) => item.id === document.getElementById("order-product").value);
-      const quantity = Number(quantityInput.value);
-      if (!customer || !product || !Number.isInteger(quantity) || quantity < 1 || quantity > product.stock) {
-        document.getElementById("form-error").textContent = product ? `Enter a quantity from 1 to ${product.stock}.` : "Choose an in-stock product.";
+    viewContainer.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      if (button.dataset.go) {
+        activeView = button.dataset.go;
+        render();
         return;
       }
-
-      product.stock -= quantity;
-      const order = {
-        id: `SO-${nextOrderNumber++}`,
-        customerId: customer.id,
-        date: new Date().toISOString().slice(0, 10),
-        item: `${product.name} × ${quantity}`,
-        amount: product.price * quantity,
-        status: "Processing"
-      };
-      orders.unshift(order);
-      const campaign = startCampaignForOrder(order, customer);
-      dialog.close();
-      activeView = "orders";
-      searchInput.value = "";
-      render();
-      showToast(`Order ${order.id} created; campaign ${campaign.id} started in Marketing.`);
-    });
-
-    viewContainer.addEventListener("click", (event) => {
-      const target = event.target.closest("button");
-      if (!target) return;
-      if (target.dataset.go) {
-        activeView = target.dataset.go;
-        searchInput.value = "";
+      if (button.dataset.accountDeactivate) {
+        const account = userAccounts.find((item) => item.id === button.dataset.accountDeactivate);
+        if (activeRole !== "admin" || !account || account.status !== "Active" || account.name === users.admin.name) return;
+        account.status = "Deactivated";
+        appendAudit(`Deactivated user ${account.name}; historical records retained`, "User account");
         render();
+        showToast("Demo account deactivated; attributed history remains visible.");
       }
-      if (target.hasAttribute("data-new-order")) openOrderDialog();
-      if (target.dataset.fulfill) {
-        const order = orders.find((item) => item.id === target.dataset.fulfill);
-        if (order && order.status === "Processing") {
-          order.status = "Fulfilled";
+      if (button.dataset.milestoneComplete) {
+        const project = projects.find((item) => item.milestones.some((milestone) => milestone.id === button.dataset.milestoneComplete));
+        const milestone = project?.milestones.find((item) => item.id === button.dataset.milestoneComplete);
+        if (activeRole === "pm" && project?.manager === users.pm.name && milestone?.status === "In progress") {
+          milestone.status = "Completed";
+          appendAudit(`Marked milestone ${milestone.id} complete`, "Milestone");
           render();
-          showToast(`${order.id} marked as fulfilled.`);
+          showToast("Milestone marked complete and eligible for invoicing.");
         }
       }
+      if (button.dataset.expenseApprove || button.dataset.expenseReject) {
+        const expense = expenses.find((item) => item.id === (button.dataset.expenseApprove || button.dataset.expenseReject));
+        const project = expense && projectFor(expense.projectId);
+        if (activeRole !== "pm" || project?.manager !== users.pm.name || expense?.status !== "Pending") return;
+        let reason = "";
+        if (button.dataset.expenseReject) {
+          reason = window.prompt("Enter a reason for rejecting this expense:")?.trim() || "";
+          if (!reason) {
+            showToast("A rejection reason is required.");
+            return;
+          }
+          expense.status = "Rejected";
+          expense.rejectionReason = reason;
+        } else {
+          expense.status = "Approved";
+        }
+        appendAudit(`${button.dataset.expenseApprove ? "Approved" : `Rejected: ${reason}`} expense ${expense.id}`, "Expense");
+        render();
+        showToast(button.dataset.expenseApprove ? "Expense approved." : "Expense rejected with a reason.");
+      }
+      if (button.dataset.expenseEdit) {
+        const expense = expenses.find((item) => item.id === button.dataset.expenseEdit);
+        if (activeRole !== "staff" || expense?.owner !== users.staff.name || !["Pending", "Rejected"].includes(expense.status)) return;
+        const description = window.prompt("Update the expense description:", expense.description);
+        if (description === null) return;
+        const rawAmount = window.prompt("Update the amount in JOD (up to 3 decimals):", (expense.amountMilli / 1000).toFixed(3));
+        if (rawAmount === null) return;
+        const amountMilli = parseMilli(rawAmount);
+        if (!description.trim() || amountMilli === null || amountMilli <= 0) {
+          showToast("Enter a description and a positive JOD amount with no more than three decimal places.");
+          return;
+        }
+        expense.description = description.trim();
+        expense.amountMilli = amountMilli;
+        expense.status = "Pending";
+        delete expense.rejectionReason;
+        appendAudit(`Updated and resubmitted expense ${expense.id}`, "Expense");
+        render();
+        showToast("Expense resubmitted to your Project Manager.");
+      }
+      if (button.dataset.timeApprove || button.dataset.timeReject) {
+        const entry = timeEntries.find((item) => item.id === (button.dataset.timeApprove || button.dataset.timeReject));
+        const project = entry && projectFor(entry.projectId);
+        if (activeRole !== "pm" || project?.manager !== users.pm.name || entry?.status !== "Pending" || entry.owner === users.pm.name) return;
+        let reason = "";
+        if (button.dataset.timeReject) {
+          reason = window.prompt("Enter a reason for returning this time entry:")?.trim() || "";
+          if (!reason) {
+            showToast("A rejection reason is required.");
+            return;
+          }
+          entry.status = "Rejected";
+          entry.rejectionReason = reason;
+        } else {
+          entry.status = "Approved";
+          entry.locked = true;
+        }
+        appendAudit(`${button.dataset.timeApprove ? "Approved" : `Rejected: ${reason}`} time entry ${entry.id}`, "Time");
+        render();
+        showToast(button.dataset.timeApprove ? "Time approved and locked." : "Time returned with a reason.");
+      }
+      if (button.dataset.timeEdit) {
+        const entry = timeEntries.find((item) => item.id === button.dataset.timeEdit);
+        if (activeRole !== "staff" || entry?.owner !== users.staff.name || !["Pending", "Rejected"].includes(entry.status)) return;
+        const description = window.prompt("Update the time-entry description:", entry.description);
+        if (description === null) return;
+        const rawHours = window.prompt("Update hours (maximum 24 per day):", String(entry.hours));
+        if (rawHours === null) return;
+        const hours = Number(rawHours);
+        const sameDayHours = timeEntries.filter((item) => item.id !== entry.id && item.owner === entry.owner && item.date === entry.date && item.status !== "Rejected").reduce((sum, item) => sum + item.hours, 0);
+        if (!description.trim() || !Number.isFinite(hours) || hours <= 0 || sameDayHours + hours > 24) {
+          showToast("Enter a description and positive hours; daily time cannot exceed 24 hours.");
+          return;
+        }
+        entry.description = description.trim();
+        entry.hours = hours;
+        entry.status = "Pending";
+        delete entry.rejectionReason;
+        delete entry.locked;
+        appendAudit(`Updated and resubmitted time entry ${entry.id}`, "Time");
+        render();
+        showToast("Time resubmitted to your Project Manager.");
+      }
+      if (button.hasAttribute("data-invoice-draft")) createInvoiceDraft();
+      if (button.hasAttribute("data-invoice-issue")) {
+        const invoice = invoices.find((item) => item.status === "Draft" && item.draftKey === button.dataset.invoiceIssue);
+        if (activeRole !== "finance" || !invoice) return;
+        invoice.number = `INV-2026-${String(nextInvoiceSequence++).padStart(3, "0")}`;
+        invoice.issueTime = new Date().toISOString();
+        invoice.status = "Issued";
+        appendAudit(`Issued immutable invoice ${invoice.number}`, "Invoice");
+        render();
+        showToast(`${invoice.number} issued. It is now immutable; corrections require a credit note.`);
+      }
+      if (button.dataset.invoicePayment) {
+        const invoice = invoices.find((item) => item.number === button.dataset.invoicePayment);
+        const outstanding = invoice && invoiceTotals(invoice).balanceMilli;
+        if (activeRole !== "finance" || !invoice || outstanding <= 0) return;
+        const amount = promptPayment("Record payment received", outstanding);
+        if (amount === null) return;
+        const method = window.prompt("Payment method (for example: bank transfer, cash, or cheque):")?.trim() || "";
+        if (!method) {
+          showToast("A payment method is required.");
+          return;
+        }
+        invoice.paidMilli += amount;
+        invoice.payments.push({ date: new Date().toISOString().slice(0, 10), amountMilli: amount, currency: "JOD", method });
+        appendAudit(`Recorded receipt of ${money(amount)} against ${invoice.number}`, "Payment");
+        render();
+        showToast(`Payment recorded. Remaining balance: ${money(invoiceTotals(invoice).balanceMilli)}.`);
+      }
+      if (button.dataset.billPayment) {
+        const bill = vendorBills.find((item) => item.id === button.dataset.billPayment);
+        const outstanding = bill && bill.amountMilli - bill.paidMilli;
+        if (activeRole !== "finance" || !bill || outstanding <= 0) return;
+        const amount = promptPayment("Record vendor payment", outstanding);
+        if (amount === null) return;
+        const method = window.prompt("Payment method (for example: bank transfer, cash, or cheque):")?.trim() || "";
+        if (!method) {
+          showToast("A payment method is required.");
+          return;
+        }
+        bill.paidMilli += amount;
+        bill.payments.push({ date: new Date().toISOString().slice(0, 10), amountMilli: amount, currency: "JOD", method });
+        appendAudit(`Recorded vendor payment of ${money(amount)} for ${bill.id}`, "Vendor bill");
+        render();
+        showToast(`Vendor payment recorded. Remaining: ${money(bill.amountMilli - bill.paidMilli)}.`);
+      }
     });
 
-    document.getElementById("help-button").addEventListener("click", () => {
-      showToast("Customer pilot draft with illustrative data. Refresh to reset changes.");
+    viewContainer.addEventListener("submit", (event) => {
+      const form = event.target.closest("form[data-form]");
+      if (!form) return;
+      event.preventDefault();
+      const formData = new FormData(form);
+      if (form.dataset.form === "time" && activeRole === "staff") {
+        const project = projectFor(formData.get("projectId"));
+        const date = String(formData.get("date"));
+        const hours = Number(formData.get("hours"));
+        const sameDayHours = timeEntries.filter((entry) => entry.owner === users.staff.name && entry.date === date && entry.status !== "Rejected").reduce((sum, entry) => sum + entry.hours, 0);
+        if (!project || project.status !== "Active" || !project.team.includes(users.staff.name)) {
+          showToast("Time can only be logged to an assigned, open project.");
+          return;
+        }
+        if (!Number.isFinite(hours) || hours <= 0 || sameDayHours + hours > 24) {
+          showToast("Daily time must be greater than zero and cannot exceed 24 hours.");
+          return;
+        }
+        const entry = { id: `TM-${nextTime++}`, projectId: project.id, owner: users.staff.name, date, hours, description: String(formData.get("description")).trim(), status: "Pending" };
+        timeEntries.unshift(entry);
+        appendAudit(`Submitted time entry ${entry.id}`, "Time");
+        render();
+        showToast("Time submitted to your Project Manager for approval.");
+      }
+      if (form.dataset.form === "expense" && activeRole === "staff") {
+        const project = projectFor(formData.get("projectId"));
+        const amountMilli = parseMilli(formData.get("amount"));
+        if (!project || project.status !== "Active" || !project.team.includes(users.staff.name)) {
+          showToast("Expenses can only be submitted to an assigned, open project.");
+          return;
+        }
+        if (amountMilli === null || amountMilli <= 0) {
+          showToast("Enter a valid JOD amount with no more than three decimal places.");
+          return;
+        }
+        const receipt = formData.get("receipt");
+        if (!(receipt instanceof File) || !receipt.name) {
+          showToast("Attach a receipt before submitting.");
+          return;
+        }
+        const expense = {
+          id: `EX-${String(nextExpense++).padStart(3, "0")}`,
+          projectId: project.id, owner: users.staff.name, date: String(formData.get("date")),
+          description: String(formData.get("description")).trim(), category: String(formData.get("category")),
+          amountMilli, currency: "JOD", billable: formData.get("billable") === "on", status: "Pending", receipt: receipt.name
+        };
+        expenses.unshift(expense);
+        appendAudit(`Submitted expense ${expense.id}`, "Expense");
+        render();
+        showToast("Expense submitted to your Project Manager for approval.");
+      }
     });
 
     render();
