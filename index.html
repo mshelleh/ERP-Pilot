@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5f2">
-  <title>Small Business ERP | Concept preview</title>
+  <title>Noor Ala Noor | Operations Workspace</title>
   <style>
     :root {
       color-scheme: light;
@@ -13,9 +13,9 @@
       --line: #e9e5e0;
       --paper: #fff;
       --canvas: #f7f5f2;
-      --navy: #201e1c;
-      --brand: #e45c2b;
-      --brand-soft: #fff0e9;
+      --navy: #202421;
+      --brand: #b98543;
+      --brand-soft: #f8f0e5;
       --green: #178767;
       --green-soft: #e9f7f1;
       --amber: #a76b12;
@@ -120,7 +120,7 @@
       color: var(--ink);
       font-size: 12px;
     }
-    .search:focus, .field input:focus, .field select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgb(228 92 43 / 12%); }
+    .search:focus, .field input:focus, .field select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgb(185 133 67 / 12%); }
     .icon-button { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: white; color: #64728a; font-size: 16px; }
     .icon-button:hover { background: #f8f6f3; }
     .content { max-width: 1440px; margin: 0 auto; padding: 34px 38px 55px; }
@@ -140,10 +140,11 @@
       color: #fff;
       font-size: 12px;
       font-weight: 650;
-      box-shadow: 0 3px 8px rgb(228 92 43 / 17%);
+      box-shadow: 0 3px 8px rgb(185 133 67 / 20%);
       transition: background .15s ease, transform .15s ease;
     }
-    .button:hover { transform: translateY(-1px); background: #c94b22; }
+    .button[hidden] { display: none; }
+    .button:hover { transform: translateY(-1px); background: #9f6f35; }
     .button-secondary { border-color: var(--line); background: #fff; color: #514c46; box-shadow: none; }
     .button-secondary:hover { background: #f8f6f3; }
     .button-small { min-height: 29px; padding: 0 9px; font-size: 10px; }
@@ -168,7 +169,7 @@
     .chart-column { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px; }
     .chart-value { color: #8994a6; font-size: 9px; }
     .chart-bar-wrap { display: flex; width: 100%; height: 132px; align-items: flex-end; justify-content: center; }
-    .chart-bar { width: min(28px, 72%); min-height: 10px; border-radius: 5px 5px 2px 2px; background: #f5c2ac; transition: background .15s ease; }
+    .chart-bar { width: min(28px, 72%); min-height: 10px; border-radius: 5px 5px 2px 2px; background: #e9d8bd; transition: background .15s ease; }
     .chart-bar.current { background: var(--brand); }
     .chart-label { padding-bottom: 10px; color: #8994a6; font-size: 9px; }
     .stock-list { display: grid; gap: 0; }
@@ -196,7 +197,14 @@
     .status-fulfilled { background: var(--green-soft); color: var(--green); }
     .status-quote { background: var(--brand-soft); color: #a44c29; }
     .status-cancelled { background: var(--red-soft); color: var(--red); }
-    .text-link { padding: 3px 0; border: 0; background: none; color: #bd4d27; font-size: 10px; font-weight: 600; }
+    .status-active { background: var(--green-soft); color: var(--green); }
+    .status-scheduled { background: var(--amber-soft); color: var(--amber); }
+    .status-completed { background: #f2f1ef; color: #69645e; }
+    .status-design { background: #f1eff9; color: #66568f; }
+    .status-installation { background: var(--amber-soft); color: var(--amber); }
+    .status-review { background: var(--brand-soft); color: #8d632f; }
+    .status-support { background: var(--green-soft); color: var(--green); }
+    .text-link { padding: 3px 0; border: 0; background: none; color: #9f6f35; font-size: 10px; font-weight: 600; }
     .empty-state { padding: 35px 20px; color: var(--muted); text-align: center; font-size: 12px; }
     .section-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
     .customer-card { display: flex; align-items: center; gap: 12px; padding: 17px; }
@@ -278,28 +286,30 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">N</div>
         <div class="brand-copy">
-          <div class="brand-name">Business Workspace</div>
-          <div class="brand-caption">Small business ERP pilot</div>
+            <div class="brand-name">Noor Ala Noor</div>
+            <div class="brand-caption">Lighting & smart systems</div>
         </div>
       </div>
       <div class="nav-label">Workspace</div>
       <nav class="nav-list">
-        <button class="nav-link active" type="button" data-view="dashboard" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Overview</span></button>
-        <button class="nav-link" type="button" data-view="orders"><span class="nav-icon" aria-hidden="true">▤</span><span>Sales orders</span><span class="nav-badge" id="open-order-badge">3</span></button>
-        <button class="nav-link" type="button" data-view="inventory"><span class="nav-icon" aria-hidden="true">▦</span><span>Inventory</span></button>
-        <button class="nav-link" type="button" data-view="customers"><span class="nav-icon" aria-hidden="true">♧</span><span>Customers</span></button>
-        <button class="nav-link" type="button" data-view="reports"><span class="nav-icon" aria-hidden="true">▥</span><span>Reports</span></button>
+        <button class="nav-link active" type="button" data-view="dashboard" aria-label="Overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Overview</span></button>
+        <button class="nav-link" type="button" data-view="projects" aria-label="Projects"><span class="nav-icon" aria-hidden="true">⌂</span><span>Projects</span><span class="nav-badge" id="active-project-badge">4</span></button>
+        <button class="nav-link" type="button" data-view="orders" aria-label="Sales orders"><span class="nav-icon" aria-hidden="true">▤</span><span>Sales orders</span><span class="nav-badge" id="open-order-badge">3</span></button>
+        <button class="nav-link" type="button" data-view="inventory" aria-label="Inventory"><span class="nav-icon" aria-hidden="true">▦</span><span>Inventory</span></button>
+        <button class="nav-link" type="button" data-view="customers" aria-label="Customers"><span class="nav-icon" aria-hidden="true">♧</span><span>Customers</span></button>
+        <button class="nav-link" type="button" data-view="marketing" aria-label="Marketing"><span class="nav-icon" aria-hidden="true">◈</span><span>Marketing</span></button>
+        <button class="nav-link" type="button" data-view="reports" aria-label="Reports"><span class="nav-icon" aria-hidden="true">▥</span><span>Reports</span></button>
       </nav>
       <div class="sidebar-bottom">
         <div class="workspace-card">
-          <div class="workspace-title">Concept preview</div>
-          <div class="workspace-copy">A sample workspace for exploring connected day-to-day operations.</div>
+          <div class="workspace-title">Customer pilot</div>
+          <div class="workspace-copy">Amman-based pilot for lighting, automation and integrated-systems projects. Company history: since 1967.</div>
         </div>
         <div class="profile">
-          <div class="avatar" aria-hidden="true">JD</div>
+          <div class="avatar" aria-hidden="true">NA</div>
           <div class="profile-copy">
-            <div class="profile-name">Jordan Davis</div>
-            <div class="profile-role">Workspace owner</div>
+            <div class="profile-name">Noor Ala Noor</div>
+            <div class="profile-role">Operations workspace</div>
           </div>
         </div>
       </div>
@@ -307,7 +317,7 @@
 
     <main class="main">
       <header class="topbar">
-        <div class="breadcrumb">Workspace <span aria-hidden="true"> / </span> <strong id="breadcrumb-current">Overview</strong></div>
+        <div class="breadcrumb">Noor Ala Noor <span aria-hidden="true"> / </span> <strong id="breadcrumb-current">Overview</strong></div>
         <div class="top-actions">
           <label class="search-wrap">
             <span class="search-icon" aria-hidden="true">⌕</span>
@@ -319,8 +329,8 @@
       <div class="content">
         <div class="page-heading">
           <div>
-            <h1 id="page-title">Good morning, Jordan</h1>
-            <p id="page-description">Here’s a snapshot of what’s happening across your business.</p>
+            <h1 id="page-title">Noor Ala Noor overview</h1>
+            <p id="page-description">A project pulse across lighting, automation and on-site support.</p>
           </div>
           <button class="button" id="new-order-button" type="button"><span aria-hidden="true">＋</span> New sales order</button>
         </div>
@@ -334,17 +344,17 @@
       <div class="dialog-head">
         <div>
           <h2 id="dialog-title">Create a sales order</h2>
-          <p>Choose a customer and an in-stock item to add to the workflow.</p>
+          <p>Choose a client and an available product or system for this order.</p>
         </div>
         <button class="close-button" id="close-dialog" type="button" aria-label="Close dialog">×</button>
       </div>
       <div class="dialog-body">
         <div class="field">
-          <label for="order-customer">Customer</label>
+          <label for="order-customer">Client</label>
           <select id="order-customer" required></select>
         </div>
         <div class="field">
-          <label for="order-product">Product</label>
+          <label for="order-product">Product or system</label>
           <select id="order-product" required></select>
         </div>
         <div class="form-row">
@@ -370,41 +380,58 @@
 
   <script>
     const customers = [
-      { id: "c1", name: "Harbor & Pine Market", contact: "Mia Chen", email: "mia@harborpine.example", initials: "HP", orders: 18 },
-      { id: "c2", name: "Summit Trail Outfitters", contact: "Evan Brooks", email: "evan@summittrail.example", initials: "ST", orders: 12 },
-      { id: "c3", name: "Maple Street Goods", contact: "Ava Patel", email: "ava@maplestreet.example", initials: "MG", orders: 9 },
-      { id: "c4", name: "Cedar House Workshop", contact: "Noah Kim", email: "noah@cedarhouse.example", initials: "CH", orders: 6 },
-      { id: "c5", name: "Fieldwork Coffee Co.", contact: "Sofia Rivera", email: "sofia@fieldwork.example", initials: "FC", orders: 4 }
+      { id: "c1", name: "Maple Court Residence", contact: "Lina Haddad", email: "lina@maplecourt.example", initials: "MC" },
+      { id: "c2", name: "Cedar Lane Hospitality", contact: "Omar Nasser", email: "omar@cedarlane.example", initials: "CL" },
+      { id: "c3", name: "Northline Offices", contact: "Rana Saleh", email: "rana@northline.example", initials: "NO" },
+      { id: "c4", name: "Harborview Villa", contact: "Yousef Khalil", email: "yousef@harborview.example", initials: "HV" },
+      { id: "c5", name: "Foundry Showroom", contact: "Maya Darwish", email: "maya@foundry.example", initials: "FS" }
     ];
 
     const products = [
-      { id: "p1", name: "Canvas Utility Tote", sku: "BAG-104", category: "Bags & accessories", price: 32, stock: 7, reorderAt: 10 },
-      { id: "p2", name: "Insulated Travel Mug", sku: "DRK-208", category: "Drinkware", price: 24, stock: 42, reorderAt: 12 },
-      { id: "p3", name: "Field Notes Set", sku: "PPR-031", category: "Paper goods", price: 14, stock: 8, reorderAt: 15 },
-      { id: "p4", name: "Wool Blend Throw", sku: "HME-412", category: "Home goods", price: 86, stock: 21, reorderAt: 8 },
-      { id: "p5", name: "Everyday Apron", sku: "TXT-115", category: "Textiles", price: 48, stock: 16, reorderAt: 8 },
-      { id: "p6", name: "Cedar Gift Box", sku: "GFT-520", category: "Gift sets", price: 58, stock: 5, reorderAt: 10 }
+      { id: "p1", name: "Architectural LED downlight", sku: "LGT-104", category: "Lighting", price: 95, stock: 7, reorderAt: 10 },
+      { id: "p2", name: "KNX room controller", sku: "CTL-208", category: "Building automation", price: 240, stock: 42, reorderAt: 12 },
+      { id: "p3", name: "DALI dimming gateway", sku: "CTL-031", category: "Lighting controls", price: 360, stock: 8, reorderAt: 15 },
+      { id: "p4", name: "Smart blind actuator", sku: "AUT-412", category: "Shading & automation", price: 175, stock: 21, reorderAt: 8 },
+      { id: "p5", name: "Audio zone amplifier", sku: "AUD-115", category: "Integrated audio", price: 420, stock: 16, reorderAt: 8 },
+      { id: "p6", name: "Energy monitoring interface", sku: "ENE-520", category: "Energy management", price: 135, stock: 5, reorderAt: 10 }
     ];
 
     const orders = [
-      { id: "SO-1048", customerId: "c2", date: "2026-12-04", item: "Wool Blend Throw × 12", amount: 1032, status: "Processing" },
-      { id: "SO-1047", customerId: "c1", date: "2026-12-04", item: "Insulated Travel Mug × 40", amount: 960, status: "Processing" },
-      { id: "SO-1046", customerId: "c3", date: "2026-12-03", item: "Everyday Apron × 18", amount: 864, status: "Processing" },
-      { id: "SO-1045", customerId: "c5", date: "2026-12-02", item: "Field Notes Set × 35", amount: 490, status: "Fulfilled" },
-      { id: "SO-1044", customerId: "c4", date: "2026-12-01", item: "Canvas Utility Tote × 20", amount: 640, status: "Fulfilled" },
-      { id: "SO-1043", customerId: "c1", date: "2026-11-29", item: "Cedar Gift Box × 10", amount: 580, status: "Fulfilled" }
+      { id: "SO-2410", customerId: "c2", date: "2026-12-04", item: "KNX room controllers × 12", amount: 2880, status: "Processing" },
+      { id: "SO-2409", customerId: "c1", date: "2026-12-04", item: "Architectural downlights × 8", amount: 760, status: "Processing" },
+      { id: "SO-2408", customerId: "c3", date: "2026-12-03", item: "DALI dimming gateways × 5", amount: 1800, status: "Processing" },
+      { id: "SO-2407", customerId: "c4", date: "2026-12-02", item: "Project lighting package × 16", amount: 1520, status: "Fulfilled" },
+      { id: "SO-2406", customerId: "c5", date: "2026-12-01", item: "Audio zone amplifiers × 3", amount: 1260, status: "Fulfilled" },
+      { id: "SO-2405", customerId: "c1", date: "2026-11-29", item: "Smart blind actuators × 4", amount: 700, status: "Fulfilled" }
+    ];
+
+    const projects = [
+      { id: "PR-2410", customerId: "c1", name: "Maple Court Residence", solution: "Lighting design & KNX controls", stage: "Design", targetDate: "2026-12-12", value: 18500 },
+      { id: "PR-2407", customerId: "c2", name: "Cedar Lane Guest Rooms", solution: "Lighting & room automation", stage: "Installation", targetDate: "2026-12-16", value: 42600 },
+      { id: "PR-2404", customerId: "c3", name: "Northline Office Fit-out", solution: "Lighting, shading & climate", stage: "Client review", targetDate: "2026-12-10", value: 26800 },
+      { id: "PR-2399", customerId: "c4", name: "Harborview Villa", solution: "Lighting & energy monitoring", stage: "Support", targetDate: "2026-12-09", value: 11200 },
+      { id: "PR-2396", customerId: "c5", name: "Foundry Showroom", solution: "Lighting controls & audio", stage: "Complete", targetDate: "2026-12-04", value: 31900 }
+    ];
+
+    const marketingCampaigns = [
+      { name: "Lighting design portfolio", channel: "Social media", status: "Active", audience: 8400, leads: 42, budget: 420 },
+      { name: "Smart home consultation guide", channel: "Website", status: "Active", audience: 2150, leads: 28, budget: 300 },
+      { name: "Hospitality controls briefing", channel: "Email", status: "Scheduled", audience: 740, leads: 12, budget: 160 },
+      { name: "Post-installation care", channel: "Email", status: "Completed", audience: 560, leads: 18, budget: 90 }
     ];
 
     const viewMeta = {
-      dashboard: { nav: "Overview", title: "Good morning, Jordan", description: "Here’s a snapshot of what’s happening across your business." },
+      dashboard: { nav: "Overview", title: "Noor Ala Noor overview", description: "A project pulse across lighting, automation and on-site support." },
+      projects: { nav: "Projects", title: "Projects", description: "Coordinate lighting and integrated-systems work from design through support." },
       orders: { nav: "Sales orders", title: "Sales orders", description: "Follow each order from entry through fulfillment." },
-      inventory: { nav: "Inventory", title: "Inventory", description: "Keep an eye on available stock and items to replenish." },
-      customers: { nav: "Customers", title: "Customers", description: "A shared view of the businesses you work with." },
-      reports: { nav: "Reports", title: "Reports", description: "A quick read on sales activity and operations." }
+      inventory: { nav: "Inventory", title: "Product inventory", description: "Track example lighting, controls and integrated-systems stock." },
+      customers: { nav: "Customers", title: "Client accounts", description: "Keep project contacts and account activity in one place." },
+      marketing: { nav: "Marketing", title: "Marketing", description: "Review illustrative campaigns for lighting and integrated solutions." },
+      reports: { nav: "Reports", title: "Reports", description: "Review example project, order and inventory indicators." }
     };
 
     let activeView = "dashboard";
-    let nextOrderNumber = 1049;
+    let nextOrderNumber = 2411;
     let toastTimer;
     const viewContainer = document.getElementById("view-container");
     const searchInput = document.getElementById("global-search");
@@ -418,7 +445,7 @@
     }
 
     function money(value) {
-      return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+      return new Intl.NumberFormat("en-JO", { style: "currency", currency: "JOD", maximumFractionDigits: 0 }).format(value);
     }
 
     function customerFor(order) {
@@ -431,6 +458,16 @@
 
     function statusMarkup(status) {
       return `<span class="status ${statusClass(status)}">${escapeHtml(status)}</span>`;
+    }
+
+    function projectStageClass(stage) {
+      return ({
+        Design: "status-design",
+        Installation: "status-installation",
+        "Client review": "status-review",
+        Support: "status-support",
+        Complete: "status-fulfilled"
+      })[stage] || "status-processing";
     }
 
     function dateLabel(date) {
@@ -463,56 +500,111 @@
       </table></div>`;
     }
 
+    function projectsTable(list) {
+      if (!list.length) return '<div class="empty-state">No matching projects. Try another search.</div>';
+      return `<div class="table-wrap"><table>
+        <thead><tr><th>Project</th><th>Client</th><th>Solution</th><th>Phase</th><th>Target date</th><th>Est. value</th></tr></thead>
+        <tbody>${list.map((project) => {
+          const customer = customers.find((item) => item.id === project.customerId);
+          return `<tr>
+            <td><div class="cell-primary">${escapeHtml(project.id)}</div><div class="cell-muted">${escapeHtml(project.name)}</div></td>
+            <td class="cell-primary">${escapeHtml(customer?.name || "Unknown client")}</td>
+            <td>${escapeHtml(project.solution)}</td>
+            <td><span class="status ${projectStageClass(project.stage)}">${escapeHtml(project.stage)}</span></td>
+            <td>${dateLabel(project.targetDate)}</td>
+            <td class="cell-primary">${money(project.value)}</td>
+          </tr>`;
+        }).join("")}</tbody>
+      </table></div>`;
+    }
+
     function dashboardView() {
       const monthSales = orders.filter((order) => order.status !== "Cancelled").reduce((total, order) => total + order.amount, 0);
       const processing = orders.filter((order) => order.status === "Processing").length;
       const lowStock = products.filter((product) => product.stock <= product.reorderAt).length;
+      const activeProjects = projects.filter((project) => project.stage !== "Complete").length;
       const chart = [
         ["Jul", 46], ["Aug", 61], ["Sep", 53], ["Oct", 72], ["Nov", 65], ["Dec", 82]
       ];
       const watchList = products.filter((product) => product.stock <= product.reorderAt).slice(0, 4);
       return `
-        <section class="stats-grid" aria-label="Business summary">
-          <article class="stat-card"><div class="stat-top"><span>Sales this period</span><span class="stat-icon" aria-hidden="true">$</span></div><div class="stat-value">${money(monthSales)}</div><div class="stat-foot"><span class="trend">↑ 8.2%</span><span>vs. previous period</span></div></article>
-          <article class="stat-card"><div class="stat-top"><span>Open orders</span><span class="stat-icon" aria-hidden="true">▤</span></div><div class="stat-value">${processing}</div><div class="stat-foot"><span>Awaiting fulfillment</span></div></article>
-          <article class="stat-card"><div class="stat-top"><span>Active customers</span><span class="stat-icon" aria-hidden="true">♧</span></div><div class="stat-value">${customers.length}</div><div class="stat-foot"><span class="trend">↑ 2</span><span>new this period</span></div></article>
-          <article class="stat-card"><div class="stat-top"><span>Items to replenish</span><span class="stat-icon" aria-hidden="true">▦</span></div><div class="stat-value">${lowStock}</div><div class="stat-foot"><span>At or below reorder point</span></div></article>
+        <section class="stats-grid" aria-label="Noor Ala Noor business summary">
+          <article class="stat-card"><div class="stat-top"><span>Sample order value</span><span class="stat-icon" aria-hidden="true">د</span></div><div class="stat-value">${money(monthSales)}</div><div class="stat-foot"><span>Illustrative order records</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Active projects</span><span class="stat-icon" aria-hidden="true">⌂</span></div><div class="stat-value">${activeProjects}</div><div class="stat-foot"><span>Across the sample pipeline</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Client accounts</span><span class="stat-icon" aria-hidden="true">♧</span></div><div class="stat-value">${customers.length}</div><div class="stat-foot"><span>Illustrative client list</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Products to replenish</span><span class="stat-icon" aria-hidden="true">▦</span></div><div class="stat-value">${lowStock}</div><div class="stat-foot"><span>At or below sample reorder level</span></div></article>
         </section>
         <section class="dashboard-grid">
           <article class="panel">
-            <div class="panel-heading"><div><h2 class="panel-title">Sales overview</h2><div class="panel-subtitle">A simple view of recent activity</div></div><div class="chart-legend"><span class="legend-dot"></span>Sales</div></div>
-            <div class="chart" role="img" aria-label="Sales trend from July to December">
+            <div class="panel-heading"><div><h2 class="panel-title">Project activity</h2><div class="panel-subtitle">Illustrative monthly pipeline</div></div><div class="chart-legend"><span class="legend-dot"></span>Activity</div></div>
+            <div class="chart" role="img" aria-label="Illustrative project activity from July to December">
               ${chart.map(([month, height], index) => `<div class="chart-column"><span class="chart-value">${index === 5 ? money(monthSales) : ""}</span><div class="chart-bar-wrap"><div class="chart-bar ${index === 5 ? "current" : ""}" style="height:${height}%"></div></div><span class="chart-label">${month}</span></div>`).join("")}
             </div>
           </article>
           <article class="panel">
-            <div class="panel-heading"><div><h2 class="panel-title">Stock to watch</h2><div class="panel-subtitle">Products at or below reorder point</div></div><button class="text-link" type="button" data-go="inventory">View inventory</button></div>
+            <div class="panel-heading"><div><h2 class="panel-title">Products to review</h2><div class="panel-subtitle">At or below illustrative reorder levels</div></div><button class="text-link" type="button" data-go="inventory">View inventory</button></div>
             <div class="stock-list">${watchList.length ? watchList.map((product) => `<div class="stock-item"><div><div class="stock-name">${escapeHtml(product.name)}</div><div class="stock-sku">${escapeHtml(product.sku)}</div></div><div class="stock-qty low">${product.stock} left<small>Reorder at ${product.reorderAt}</small></div></div>`).join("") : '<div class="empty-state">Stock levels look good.</div>'}</div>
           </article>
         </section>
         <section class="table-panel">
-          <div class="table-toolbar"><h2 class="table-title">Recent sales orders</h2><button class="text-link" type="button" data-go="orders">View all orders&nbsp; →</button></div>
-          ${ordersTable(orders.slice(0, 4))}
+          <div class="table-toolbar"><h2 class="table-title">Project pipeline</h2><button class="text-link" type="button" data-go="projects">View all projects&nbsp; →</button></div>
+          ${projectsTable(projects.slice(0, 4))}
         </section>
-        <div class="notice"><strong>Demo workspace:</strong> Sample business and order data is shown for discussion. Create an order or mark one fulfilled to explore the workflow; changes reset when you refresh the page.</div>`;
+        <div class="notice"><strong>Customer pilot draft:</strong> Noor Ala Noor’s public site describes lighting, building automation and related integrated solutions. Every client, project, product, quantity and value shown here is illustrative and must be replaced with approved business data.</div>`;
+    }
+
+    function projectsView() {
+      const query = searchInput.value.trim().toLowerCase();
+      const items = projects.filter((project) => {
+        const customer = customers.find((item) => item.id === project.customerId);
+        return !query || [project.id, project.name, project.solution, project.stage, customer?.name].some((value) => value?.toLowerCase().includes(query));
+      });
+      return `<section class="table-panel">
+        <div class="table-toolbar"><div><h2 class="table-title">Project pipeline</h2><div class="panel-subtitle">${projects.filter((project) => project.stage !== "Complete").length} active sample projects across design, installation and support.</div></div></div>
+        ${projectsTable(items)}
+      </section>
+      <div class="notice"><strong>Project workflow draft:</strong> Use the phases and target dates as placeholders until Noor Ala Noor confirms its own handoffs, approval stages and scheduling rules.</div>`;
     }
 
     function ordersView() {
-      return `<section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">All sales orders</h2><div class="panel-subtitle">Create an order, then mark it fulfilled to walk through the flow.</div></div><button class="button button-small" type="button" data-new-order>＋ New order</button></div>${ordersTable(filteredOrders(), true)}</section>`;
+      return `<section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">All sales orders</h2><div class="panel-subtitle">Example product and system orders for project delivery.</div></div><button class="button button-small" type="button" data-new-order>＋ New order</button></div>${ordersTable(filteredOrders(), true)}</section>`;
     }
 
     function inventoryView() {
       const query = searchInput.value.trim().toLowerCase();
       const items = products.filter((product) => !query || [product.name, product.sku, product.category].some((value) => value.toLowerCase().includes(query)));
-      return `<section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">Product inventory</h2><div class="panel-subtitle">${products.length} sample products across the catalog</div></div><span class="status status-processing">${products.filter((product) => product.stock <= product.reorderAt).length} need attention</span></div>
+      return `<section class="table-panel"><div class="table-toolbar"><div><h2 class="table-title">Lighting & systems catalog</h2><div class="panel-subtitle">${products.length} illustrative product lines across lighting, automation and integrated systems</div></div><span class="status status-processing">${products.filter((product) => product.stock <= product.reorderAt).length} need attention</span></div>
         ${items.length ? `<div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Available</th><th>Reorder point</th><th>Unit price</th><th>Stock status</th></tr></thead><tbody>${items.map((product) => `<tr><td class="cell-primary">${escapeHtml(product.name)}</td><td>${escapeHtml(product.sku)}</td><td>${escapeHtml(product.category)}</td><td class="cell-primary">${product.stock} units</td><td>${product.reorderAt} units</td><td>${money(product.price)}</td><td>${product.stock <= product.reorderAt ? '<span class="status status-cancelled">Reorder</span>' : '<span class="status status-fulfilled">In stock</span>'}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty-state">No matching products.</div>'}
-        </section><div class="notice"><strong>Inventory note:</strong> This demo tracks available units only. A real setup can add purchase orders, locations, bundles, and more detailed stock movements.</div>`;
+        </section><div class="notice"><strong>Catalog note:</strong> Items, stock and JOD values are illustrative placeholders, not Noor Ala Noor’s confirmed catalog, supplier pricing or inventory.</div>`;
     }
 
     function customersView() {
       const query = searchInput.value.trim().toLowerCase();
       const items = customers.filter((customer) => !query || [customer.name, customer.contact, customer.email].some((value) => value.toLowerCase().includes(query)));
-      return `<section class="section-grid">${items.map((customer) => `<article class="customer-card"><div class="avatar" aria-hidden="true">${escapeHtml(customer.initials)}</div><div class="customer-detail"><div class="customer-company">${escapeHtml(customer.name)}</div><div class="customer-contact">${escapeHtml(customer.contact)} · ${escapeHtml(customer.email)}</div></div><div class="customer-orders"><strong>${customer.orders}</strong><br>orders</div></article>`).join("") || '<div class="empty-state">No matching customers.</div>'}</section><div class="notice"><strong>Customer records:</strong> Sample contacts are fictional. A tailored version can include the fields and account history that matter to your team.</div>`;
+      return `<section class="section-grid">${items.map((customer) => {
+        const projectCount = projects.filter((project) => project.customerId === customer.id).length;
+        return `<article class="customer-card"><div class="avatar" aria-hidden="true">${escapeHtml(customer.initials)}</div><div class="customer-detail"><div class="customer-company">${escapeHtml(customer.name)}</div><div class="customer-contact">${escapeHtml(customer.contact)} · ${escapeHtml(customer.email)}</div></div><div class="customer-orders"><strong>${projectCount}</strong><br>projects</div></article>`;
+      }).join("") || '<div class="empty-state">No matching clients.</div>'}</section><div class="notice"><strong>Client records:</strong> All organizations and contacts are fictional examples. Replace these with approved customer records.</div>`;
+    }
+
+    function marketingView() {
+      const query = searchInput.value.trim().toLowerCase();
+      const items = marketingCampaigns.filter((campaign) => !query || [campaign.name, campaign.channel, campaign.status].some((value) => value.toLowerCase().includes(query)));
+      const activeCampaigns = marketingCampaigns.filter((campaign) => campaign.status === "Active").length;
+      const audience = marketingCampaigns.reduce((total, campaign) => total + campaign.audience, 0);
+      const leads = marketingCampaigns.reduce((total, campaign) => total + campaign.leads, 0);
+      const spend = marketingCampaigns.reduce((total, campaign) => total + campaign.budget, 0);
+      return `<section class="stats-grid" aria-label="Marketing summary">
+        <article class="stat-card"><div class="stat-top"><span>Active campaigns</span><span class="stat-icon" aria-hidden="true">◈</span></div><div class="stat-value">${activeCampaigns}</div><div class="stat-foot"><span>Currently running</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Audience reached</span><span class="stat-icon" aria-hidden="true">◎</span></div><div class="stat-value">${audience.toLocaleString("en-US")}</div><div class="stat-foot"><span>Across sample campaigns</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Leads generated</span><span class="stat-icon" aria-hidden="true">↗</span></div><div class="stat-value">${leads.toLocaleString("en-US")}</div><div class="stat-foot"><span>Combined sample total</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Campaign budget</span><span class="stat-icon" aria-hidden="true">$</span></div><div class="stat-value">${money(spend)}</div><div class="stat-foot"><span>Sample planned spend</span></div></article>
+      </section>
+      <section class="table-panel">
+        <div class="table-toolbar"><div><h2 class="table-title">Campaigns</h2><div class="panel-subtitle">A sample view of marketing activity by channel.</div></div></div>
+        ${items.length ? `<div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Channel</th><th>Status</th><th>Audience</th><th>Leads</th><th>Budget</th></tr></thead><tbody>${items.map((campaign) => `<tr><td class="cell-primary">${escapeHtml(campaign.name)}</td><td>${escapeHtml(campaign.channel)}</td><td><span class="status status-${escapeHtml(campaign.status.toLowerCase())}">${escapeHtml(campaign.status)}</span></td><td>${campaign.audience.toLocaleString("en-US")}</td><td>${campaign.leads}</td><td>${money(campaign.budget)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty-state">No matching campaigns. Try another search.</div>'}
+      </section>
+      <div class="notice"><strong>Illustrative marketing data:</strong> Campaigns and performance figures are sample data for this prototype; this view does not create or save campaigns.</div>`;
     }
 
     function reportsView() {
@@ -535,13 +627,14 @@
       document.getElementById("page-description").textContent = meta.description;
       document.getElementById("new-order-button").hidden = !["dashboard", "orders"].includes(activeView);
       document.getElementById("open-order-badge").textContent = orders.filter((order) => order.status === "Processing").length;
+      document.getElementById("active-project-badge").textContent = projects.filter((project) => project.stage !== "Complete").length;
       document.querySelectorAll(".nav-link").forEach((link) => {
         const selected = link.dataset.view === activeView;
         link.classList.toggle("active", selected);
         if (selected) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
       });
-      const views = { dashboard: dashboardView, orders: ordersView, inventory: inventoryView, customers: customersView, reports: reportsView };
+      const views = { dashboard: dashboardView, projects: projectsView, orders: ordersView, inventory: inventoryView, customers: customersView, marketing: marketingView, reports: reportsView };
       viewContainer.innerHTML = views[activeView]();
     }
 
@@ -632,7 +725,7 @@
     });
 
     document.getElementById("help-button").addEventListener("click", () => {
-      showToast("This is a static POC with fictional sample data. Refresh to reset changes.");
+      showToast("Customer pilot draft with illustrative data. Refresh to reset changes.");
     });
 
     render();
