@@ -11,6 +11,9 @@ Open `index.html` in a modern web browser. It is a self-contained HTML, CSS,
 and JavaScript demo; no install or server is required. Example clients,
 projects, products, prices, orders, stock, and campaign figures are fictional
 placeholders. Changes made during a session reset when the page is refreshed.
+Saving a valid sales order also creates an Active campaign record in the
+Marketing view, linked to the order and client. This prototype does not send
+email, ads, or other external messages.
 
 The interface uses a charcoal, warm-white, and muted gold palette. The
 company-specific workflow is a draft and should be validated with Noor Ala

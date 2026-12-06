@@ -414,10 +414,10 @@
     ];
 
     const marketingCampaigns = [
-      { name: "Lighting design portfolio", channel: "Social media", status: "Active", audience: 8400, leads: 42, budget: 420 },
-      { name: "Smart home consultation guide", channel: "Website", status: "Active", audience: 2150, leads: 28, budget: 300 },
-      { name: "Hospitality controls briefing", channel: "Email", status: "Scheduled", audience: 740, leads: 12, budget: 160 },
-      { name: "Post-installation care", channel: "Email", status: "Completed", audience: 560, leads: 18, budget: 90 }
+      { id: "MC-1001", name: "Lighting design portfolio", channel: "Social media", status: "Active", audience: 8400, leads: 42, budget: 420 },
+      { id: "MC-1002", name: "Smart home consultation guide", channel: "Website", status: "Active", audience: 2150, leads: 28, budget: 300 },
+      { id: "MC-1003", name: "Hospitality controls briefing", channel: "Email", status: "Scheduled", audience: 740, leads: 12, budget: 160 },
+      { id: "MC-1004", name: "Post-installation care", channel: "Email", status: "Completed", audience: 560, leads: 18, budget: 90 }
     ];
 
     const viewMeta = {
@@ -432,6 +432,7 @@
 
     let activeView = "dashboard";
     let nextOrderNumber = 2411;
+    let nextCampaignNumber = 1005;
     let toastTimer;
     const viewContainer = document.getElementById("view-container");
     const searchInput = document.getElementById("global-search");
@@ -458,6 +459,23 @@
 
     function statusMarkup(status) {
       return `<span class="status ${statusClass(status)}">${escapeHtml(status)}</span>`;
+    }
+
+    function startCampaignForOrder(order, customer) {
+      const campaign = {
+        id: `MC-${nextCampaignNumber++}`,
+        name: `Sales follow-up - ${customer.name}`,
+        channel: "Not configured",
+        status: "Active",
+        audience: 0,
+        leads: 0,
+        budget: 0,
+        sourceOrderId: order.id,
+        clientId: customer.id,
+        createdAt: order.date
+      };
+      marketingCampaigns.unshift(campaign);
+      return campaign;
     }
 
     function projectStageClass(stage) {
@@ -589,7 +607,10 @@
 
     function marketingView() {
       const query = searchInput.value.trim().toLowerCase();
-      const items = marketingCampaigns.filter((campaign) => !query || [campaign.name, campaign.channel, campaign.status].some((value) => value.toLowerCase().includes(query)));
+      const items = marketingCampaigns.filter((campaign) => {
+        const client = customers.find((customer) => customer.id === campaign.clientId);
+        return !query || [campaign.name, campaign.channel, campaign.status, campaign.sourceOrderId, client?.name].some((value) => value?.toLowerCase().includes(query));
+      });
       const activeCampaigns = marketingCampaigns.filter((campaign) => campaign.status === "Active").length;
       const audience = marketingCampaigns.reduce((total, campaign) => total + campaign.audience, 0);
       const leads = marketingCampaigns.reduce((total, campaign) => total + campaign.leads, 0);
@@ -598,13 +619,16 @@
         <article class="stat-card"><div class="stat-top"><span>Active campaigns</span><span class="stat-icon" aria-hidden="true">◈</span></div><div class="stat-value">${activeCampaigns}</div><div class="stat-foot"><span>Currently running</span></div></article>
         <article class="stat-card"><div class="stat-top"><span>Audience reached</span><span class="stat-icon" aria-hidden="true">◎</span></div><div class="stat-value">${audience.toLocaleString("en-US")}</div><div class="stat-foot"><span>Across sample campaigns</span></div></article>
         <article class="stat-card"><div class="stat-top"><span>Leads generated</span><span class="stat-icon" aria-hidden="true">↗</span></div><div class="stat-value">${leads.toLocaleString("en-US")}</div><div class="stat-foot"><span>Combined sample total</span></div></article>
-        <article class="stat-card"><div class="stat-top"><span>Campaign budget</span><span class="stat-icon" aria-hidden="true">$</span></div><div class="stat-value">${money(spend)}</div><div class="stat-foot"><span>Sample planned spend</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Campaign budget</span><span class="stat-icon" aria-hidden="true">د</span></div><div class="stat-value">${money(spend)}</div><div class="stat-foot"><span>Sample planned spend</span></div></article>
       </section>
       <section class="table-panel">
         <div class="table-toolbar"><div><h2 class="table-title">Campaigns</h2><div class="panel-subtitle">A sample view of marketing activity by channel.</div></div></div>
-        ${items.length ? `<div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Channel</th><th>Status</th><th>Audience</th><th>Leads</th><th>Budget</th></tr></thead><tbody>${items.map((campaign) => `<tr><td class="cell-primary">${escapeHtml(campaign.name)}</td><td>${escapeHtml(campaign.channel)}</td><td><span class="status status-${escapeHtml(campaign.status.toLowerCase())}">${escapeHtml(campaign.status)}</span></td><td>${campaign.audience.toLocaleString("en-US")}</td><td>${campaign.leads}</td><td>${money(campaign.budget)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty-state">No matching campaigns. Try another search.</div>'}
+        ${items.length ? `<div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Source order</th><th>Client</th><th>Channel</th><th>Status</th><th>Audience</th><th>Leads</th><th>Budget</th></tr></thead><tbody>${items.map((campaign) => {
+          const client = customers.find((customer) => customer.id === campaign.clientId);
+          return `<tr><td class="cell-primary">${escapeHtml(campaign.name)}</td><td>${campaign.sourceOrderId ? escapeHtml(campaign.sourceOrderId) : "—"}</td><td>${client ? escapeHtml(client.name) : "—"}</td><td>${escapeHtml(campaign.channel)}</td><td><span class="status status-${escapeHtml(campaign.status.toLowerCase())}">${escapeHtml(campaign.status)}</span></td><td>${campaign.audience.toLocaleString("en-US")}</td><td>${campaign.leads}</td><td>${money(campaign.budget)}</td></tr>`;
+        }).join("")}</tbody></table></div>` : '<div class="empty-state">No matching campaigns. Try another search.</div>'}
       </section>
-      <div class="notice"><strong>Illustrative marketing data:</strong> Campaigns and performance figures are sample data for this prototype; this view does not create or save campaigns.</div>`;
+      <div class="notice"><strong>Campaign behavior:</strong> Saving a valid sales order creates an Active campaign record linked to that order and client. No outbound message is sent; all records reset when you refresh.</div>`;
     }
 
     function reportsView() {
@@ -690,19 +714,21 @@
       }
 
       product.stock -= quantity;
-      orders.unshift({
+      const order = {
         id: `SO-${nextOrderNumber++}`,
         customerId: customer.id,
         date: new Date().toISOString().slice(0, 10),
         item: `${product.name} × ${quantity}`,
         amount: product.price * quantity,
         status: "Processing"
-      });
+      };
+      orders.unshift(order);
+      const campaign = startCampaignForOrder(order, customer);
       dialog.close();
       activeView = "orders";
       searchInput.value = "";
       render();
-      showToast(`Sales order created for ${customer.name}.`);
+      showToast(`Order ${order.id} created; campaign ${campaign.id} started in Marketing.`);
     });
 
     viewContainer.addEventListener("click", (event) => {
