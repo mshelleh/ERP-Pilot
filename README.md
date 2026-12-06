@@ -63,3 +63,9 @@ Use the demo to ask:
 
 The answers can guide a focused next iteration rather than trying to build a
 one-size-fits-all ERP up front.
+
+## Process map
+
+See the [sales order to Marketing campaign process map](docs/process-maps/sales-order-to-marketing-process.svg)
+for the linked order and campaign flow. It ends when the campaign becomes
+active in the Marketing section; it does not represent an external message send.
