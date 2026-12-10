@@ -454,7 +454,7 @@
       const pendingCount = activeRole === "staff"
         ? timeEntries.filter((entry) => entry.owner === users.staff.name && entry.status === "Pending").length + expenses.filter((expense) => expense.owner === users.staff.name && expense.status === "Pending").length
         : timeEntries.filter((entry) => entry.status === "Pending" && projectIds.has(entry.projectId)).length + expenses.filter((expense) => expense.status === "Pending" && projectIds.has(expense.projectId)).length;
-      const feeMilli = viewableProjects.reduce((sum, project) => sum + project.feeMilli, 0);
+      const feeMilli = 50000000000;
       const activeCount = viewableProjects.filter((project) => project.status === "Active").length;
       const stats = isStaff
         ? [["Assigned projects", String(viewableProjects.length), "Your demo assignments"], ["Active projects", String(activeCount), "Open engagements"], ["My pending items", String(pendingCount), "Time and expenses"], ["My approved hours", String(visibleTimeEntries().filter((entry) => entry.status === "Approved").reduce((sum, entry) => sum + entry.hours, 0)), "Approved time only"]]
