@@ -14,6 +14,17 @@ The current [HTML pilot](index.html) is a static demonstration. Its sample data 
 
 The existing requirements describe transactional invoices, bills, and payments, but no general ledger. Financial requirements remain provisional while the company discusses how its accounting processes work.
 
+## ERP/CRM scope decision
+
+The target product is a hybrid ERP/CRM system, but it is **ERP-first**:
+
+- **V1 ERP core:** clients, projects and milestones, staff time, expenses, milestone billing, receivables, vendor payables, and project profitability.
+- **V2 CRM extension:** leads, contacts, opportunities, sales pipeline, proposals, quotes, follow-ups, and account activity.
+- **Shared boundary:** a won CRM opportunity becomes a client/project through an explicit, controlled handoff.
+- **Shared identity:** use one canonical client/account record across CRM and ERP to prevent duplicate customers and inconsistent billing details.
+
+Do not implement CRM pipeline features in v1 unless the requirements and this plan are formally revised. The ERP must be operationally validated first. If a separate CRM is selected later instead of a built-in CRM module, define synchronization direction, conflict resolution, idempotency, and audit behavior for the shared client identity and opportunity-to-project handoff.
+
 ## Production architecture and security requirements
 
 These are standing requirements for the actual ERP/CRM implementation, not requirements for the static PoC:

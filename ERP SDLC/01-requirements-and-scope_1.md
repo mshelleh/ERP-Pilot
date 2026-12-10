@@ -41,6 +41,19 @@ This matters because it makes time tracking *valuable but not strictly required*
 
 ---
 
+### ERP/CRM product direction
+
+The target product is a **hybrid ERP/CRM system**, but it is **ERP-first**:
+
+- **V1 ERP core:** clients, projects and milestones, staff time, expenses, milestone billing, receivables, vendor payables, and project profitability.
+- **V2 CRM extension:** leads, contacts, opportunities, sales pipeline, proposals, quotes, follow-ups, and account activity.
+- **Shared boundary:** a won CRM opportunity becomes a client/project through an explicit, controlled handoff.
+- **Shared identity:** use one canonical client/account record across CRM and ERP to prevent duplicate customers and inconsistent billing details.
+
+CRM pipeline capabilities must not be added to v1 unless this requirements document and the development plan are formally revised. A CRM opportunity is not an ERP project: an open or unqualified opportunity must not create delivery work or financial records.
+
+---
+
 ## 2. Scope decisions and the reasoning behind them
 
 **Inventory is out.** You initially listed it, and for most ERPs it belongs. A services company has no stock to count. The occasional resold laptop or licence is handled as a priced line item on an invoice — a name and a price, no quantity-on-hand, no reorder points, no stock movements. Full inventory is roughly a module's worth of work to serve a rare case.

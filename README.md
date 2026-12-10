@@ -2,6 +2,8 @@
 
 A browser-only discussion prototype aligned to the supplied ERP v1 requirements for a services and project business. The design focuses on fixed-fee projects, milestone delivery, approval controls, transactional billing/payables, and project profitability—not stock management.
 
+The target product is ERP-first with a planned CRM extension. V1 implements the ERP operational and financial core; lead, opportunity, pipeline, and quote features remain outside v1. The future CRM/ERP handoff will use one canonical client/account record and create a project only after an opportunity is won.
+
 ## Run the pilot
 
 Open `index.html` in a modern browser. It is a self-contained HTML, CSS, and JavaScript demo; no install or server is required. All organizations, people, projects, amounts, receipts, and financial records are fictional examples. Changes made during a session reset when the page is refreshed.

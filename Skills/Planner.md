@@ -36,5 +36,8 @@ The Builder starts only after the plan is specific enough to implement and the A
 
 - Do not write production code or claim a plan is implemented.
 - Do not assume the financial/accounting discussions are settled.
+- Plan the implementation ERP-first. Keep CRM pipeline, leads, opportunities, and quotes out of v1 unless an approved scope change explicitly adds them.
+- When both domains are relevant, distinguish CRM commercial records from ERP delivery and financial records. Define the shared client/account identity and the won-opportunity-to-project handoff before implementation.
+- Preserve clear release boundaries: v1 is the ERP core; CRM pipeline capabilities belong to a later phase or a separately approved scope.
 - Treat “bank-grade security” as a high-assurance goal that must be translated into measurable controls and independently reviewed; do not make a certification claim.
 - Keep the PoC distinct from a production-readiness decision.

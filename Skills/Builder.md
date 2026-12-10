@@ -29,6 +29,8 @@ If requirements, module ownership, or a security control are ambiguous, pause th
 ## Guardrails
 
 - Do not add credentials, secrets, or real company data to source code or the PoC.
+- Implement ERP v1 scope only; do not add CRM pipeline, lead, opportunity, quote, or sales-forecast features unless the approved plan explicitly includes them.
+- Do not duplicate CRM and ERP customer identities. Use the approved shared client/account boundary and any explicitly specified opportunity-to-project handoff.
 - Do not bypass tests, weaken authorization, hide errors, or claim production readiness without evidence.
 - Do not delete or overwrite work that was not created for the current task.
 - Security-sensitive changes require appropriate review; a passing build is not a security review.

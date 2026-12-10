@@ -34,6 +34,8 @@ Use these as the starting domain boundaries; confirm changes with the business b
 
 **Control boundaries:** Project Managers approve work for their own projects; Finance handles billing and payments; Staff submit their own time and expenses; Administrators manage access and inspect the audit history. JoFotara submission remains outside v1 on the existing compliant path.
 
+**ERP/CRM boundary:** v1 is ERP-first. CRM pipeline data such as leads, opportunities, pipeline stages, proposals, and quotes is not part of v1. When CRM is added, keep commercial records distinct from operational and financial records, use one canonical client/account identity, and design an explicit won-opportunity-to-client/project handoff. A project must not be created merely from an unqualified or open opportunity. If a separate CRM is used, define synchronization direction, conflict resolution, idempotency, and audit behavior.
+
 ## Financial scope guardrail
 
 The current requirements describe transactional invoices, bills, payments, and balances—not a general ledger. Tax rules, statutory invoice details, and any broader accounting integration remain decisions for the company and accountant. Do not design around assumptions that have not been confirmed.
