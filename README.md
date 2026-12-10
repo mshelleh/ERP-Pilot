@@ -8,6 +8,8 @@ Open `index.html` in a modern browser. It is a self-contained HTML, CSS, and Jav
 
 Use the **Demo role** selector to preview the four v1 perspectives: Administrator, Finance, Project Manager, and Staff. In this concept, Staff can submit time and expenses, Project Managers can review submissions for their own projects, and Finance handles invoices and payments. The role switcher and disabled views are illustrative UI only—not authentication or access control.
 
+The PoC also lets a Project Manager add fictional clients and fixed-fee projects with assigned staff and milestone schedules, Finance enter project-linked or unlinked vendor bills, and an Administrator add or deactivate demo user records. These actions only change in-memory sample data; adding a user does not create login credentials, and all changes reset when the page is refreshed.
+
 ## Requirements reflected
 
 - Fixed-fee client projects with assigned teams and milestones, including a milestone-total versus project-fee check.
